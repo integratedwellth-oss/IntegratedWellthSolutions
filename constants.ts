@@ -163,22 +163,58 @@ export const QUIZ_QUESTIONS = [
 
 export const TESTIMONIALS = [
   {
-    name: "Thabiso N.",
-    role: "Director",
-    quote: "Integrated Wellth Solutions transformed our chaotic books into a strategic asset. The clarity we gained was immediate.",
-    type: "Corporate"
-  },
-  {
-    name: "Sarah L.",
-    role: "Founder",
-    quote: "Finally, a accountant who understands the stress of entrepreneurship. The coaching aspect changed how I lead.",
-    type: "Startup"
-  },
-  {
-    name: "Community Hope",
-    role: "Treasurer",
-    quote: "Their guidance on NPO compliance ensured we kept our funding and maintained donor trust.",
+    name: "Mmapule Tshabalala",
+    role: "Chairperson, Atisang Legacy Foundation",
+    quote: "Throughout the engagement, Integrated Wellth demonstrated professionalism, responsiveness, and a high standard of technical competence. They communicated clearly and met agreed timelines.",
     type: "NPO"
+  },
+  {
+    name: "Kidibone Lidovho",
+    role: "Director, Bluevalley Transport",
+    quote: "We highly recommend Integrated Wellth Solutions for their expertise, professionalism, and commitment to delivering high-quality financial services. The team's knowledge of VAT regulations has been instrumental in ensuring that Bluevalley Transport remains compliant with SARS.",
+    type: "VAT & SARS"
+  },
+  {
+    name: "Mmapule Mokgadi Tshabalala",
+    role: "Director, Free Spirit Investments (Pty) Ltd",
+    quote: "Integrated Wellth Solutions did not simply process numbers; they built a sustainable financial foundation for our company and translated complex accounting standards into practical business insight. Their technical rigour, patience, and commitment to excellence are unmatched.",
+    type: "SME Accounting"
+  },
+  {
+    name: "Thabiso Nothana",
+    role: "Executive Director, Nothana Holdings (Pty) Ltd",
+    quote: "Ms Kgaphola successfully consolidated two years of complex financial data into clear, auditable records, reducing our reconciliation time by over 40%. We wholeheartedly recommend her to any organization seeking reliable, insightful, and transformative financial services.",
+    type: "Management Accounts"
+  },
+  {
+    name: "Ethel Rambuda",
+    role: "Treasurer, Centurion Blues Football Club",
+    quote: "The deliverables provided by Nextwellth Solutions have been instrumental in transforming our financial management. We have no hesitation in recommending Ms Marcia Kgaphola for any organization requiring top-tier financial reconstruction, accounting, and advisory services.",
+    type: "Financial Turnaround"
+  },
+  {
+    name: "Johannes Setladi",
+    role: "CEO, The Ludo League South Africa",
+    quote: "Their team assisted us in developing several Business Plans, and they provided sound advice during critical moments when our company needed direction. They were professional, reliable, and delivered what we requested within agreed timelines.",
+    type: "Business Plans"
+  },
+  {
+    name: "Makoma Nothana",
+    role: "MNOTH Facility Solutions (Pty) Ltd",
+    quote: "Ms Kgaphola has demonstrated reliability, professionalism, and efficiency in delivering services of financial bookkeeping and consolidations. Their commitment to timely delivery was instrumental in supporting our business.",
+    type: "Bookkeeping"
+  },
+  {
+    name: "Tlou Ramaru",
+    role: "Chief Director: Climate Change Adaptation, DFFE",
+    quote: "Ms Kgaphola possesses exceptional analytical, problem-solving, report writing, and decision-making skills. She is self-driven, solutions-oriented, and consistently demonstrated an ability to work under pressure.",
+    type: "Public Sector"
+  },
+  {
+    name: "Sebei Masha",
+    role: "Director: Global Fund, National Department of Health",
+    quote: "Marcia exhibited exceptional professionalism and technical expertise in financial management, grant compliance, and VAT management. Her comprehensive understanding of both financial oversight and capacity-building initiatives was integral to the success of the Global Fund program.",
+    type: "Grant Finance"
   }
 ];
 
