@@ -22,6 +22,8 @@ const Home: React.FC<HomeProps> = ({ onOpenAssessment }) => {
       <TrustedBy />
       <NewsTicker />
 
+      <Testimonials />
+
       <div id="services-anchor">
         <Services />
       </div>
@@ -60,7 +62,6 @@ const Home: React.FC<HomeProps> = ({ onOpenAssessment }) => {
         </div>
       </section>
 
-      <Testimonials />
       <Gallery />
       
       <section className="py-40 bg-white relative flex flex-col items-center justify-center text-center px-6 overflow-hidden">
