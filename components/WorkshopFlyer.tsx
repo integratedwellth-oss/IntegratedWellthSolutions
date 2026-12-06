@@ -91,7 +91,7 @@ const WorkshopFlyer: React.FC = () => {
               <div className="w-16 h-16 bg-[#0A3020] rounded-full flex items-center justify-center shadow-lg">
                 <Phone className="text-white" size={32} />
               </div>
-              <span className="font-black text-[2rem] text-[#0A3020] tracking-tighter">081 235 5910</span>
+              <span className="font-black text-[2rem] text-[#0A3020] tracking-tighter">067 055 5941</span>
             </div>
           </div>
           <div className="text-center mt-8">
