@@ -1,35 +1,72 @@
 name: Security Audit
+
 on:
+  push:
+    branches: [main]
   pull_request:
     branches: [main]
+
 jobs:
-  firestore_rules_check:
+  security:
+    name: Security checks
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: |
+            package-lock.json
+            functions/package-lock.json
+
+      - name: Install root dependencies
+        run: npm ci
+
+      - name: Install functions dependencies
+        run: |
+          cd functions
+          npm ci
+
+      - name: Run typecheck
+        run: npm run typecheck
+
+      - name: Run lint
+        run: npm run lint
+
+      - name: Run tests
+        run: npm test
+
+      - name: Audit production dependencies
+        run: npm run audit
+
       - name: Check Firestore rules for anonymous access
         run: |
-          echo "Checking firestore.rules..."
           if grep -n "allow create: if true" firestore.rules; then
-            echo "SECURITY ERROR: Anonymous write found!"
-            exit 1
+            echo "SECURITY ERROR: Anonymous write found!"; exit 1;
           fi
           if grep -n "allow read, write: if true" firestore.rules | grep -q "document"; then
-            echo "SECURITY ERROR: Catch-all allows all access!"
-            exit 1
+            echo "SECURITY ERROR: Catch-all allows all access!"; exit 1;
           fi
           echo "Firestore rules OK"
+
+      - name: Check Firestore security rules for Storage catch-alls
+        run: |
+          if grep -n "allow read, write: if true" storage.rules; then
+            echo "SECURITY ERROR: Storage catch-all allows all access!"; exit 1;
+          fi
+          echo "Storage rules OK"
+
       - name: Check for XSS vulnerabilities
         run: |
-          if grep -rn "dangerouslySetInnerHTML" src/ components/ 2>/dev/null; then
-            echo "SECURITY ERROR: XSS vulnerability found!"
-            exit 1
+          if grep -RInE --include='*.tsx' --include='*.ts' --include='*.js' -e 'dangerouslySetInnerHTML[[:space:]]*=' src/ components/ functions/src/ whatsapp-worker/src/ 2>/dev/null; then
+            echo "SECURITY ERROR: dangerouslySetInnerHTML usage found!"; exit 1;
           fi
           echo "XSS check OK"
+
       - name: Check for hardcoded secrets
         run: |
-          if grep -rn "sk-[a-zA-Z0-9]\\{20,\\}" src/ functions/src/ 2>/dev/null; then
-            echo "SECURITY ERROR: Possible API key leak!"
-            exit 1
+          if grep -RInE --include='*.ts' --include='*.tsx' --include='*.js' --include='*.py' -e 'sk-[A-Za-z0-9]{20,}' -e 'AIza[0-9A-Za-z_-]{35,}' src/ functions/src/ whatsapp-worker/src/ 2>/dev/null; then
+            echo "SECURITY ERROR: Possible API key leak!"; exit 1;
           fi
           echo "Secret leak check OK"

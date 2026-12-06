@@ -31,7 +31,7 @@ interface RateLimitData {
 }
 
 const sanitizeDocId = (id: string): string => {
-  return id.replace(/[./:#\[\]]/g, "_").substring(0, 1500);
+  return id.replace(/[^A-Za-z0-9._-]/g, "_").substring(0, 1500);
 };
 
 const checkRateLimit = async (uid: string | undefined, ip: string): Promise<boolean> => {

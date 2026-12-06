@@ -1,7 +1,7 @@
 import { getFunctions, httpsCallable } from "firebase/functions";
 
 // ─── SECURITY FIX: Strip HTML and enforce length limits before sending to AI ───
-const sanitizeInput = (text: string): string => {
+export const sanitizeInput = (text: string): string => {
   return text
     .replace(/[<>]/g, '')      // Remove angle brackets (XSS prevention)
     .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, '') // Remove control chars

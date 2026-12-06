@@ -1,6 +1,7 @@
 import React from 'react';
 import { Facebook, Instagram, ArrowRight, Users } from 'lucide-react';
-import { NAV_LINKS } from '../constants';
+import { NAV_LINKS, CONTACT_INFO } from '../constants';
+import { openCookieSettings } from '../src/consent';
 
 const TikTokIcon = ({ size = 20 }: { size?: number }) => (
   <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -20,6 +21,34 @@ const Footer: React.FC = () => {
             <p className="text-gray-400 text-sm leading-relaxed max-w-xs font-medium">
               Transforming lives through emotional, financial and personal wellness.
             </p>
+            <div className="space-y-2 text-sm text-gray-400">
+              <p>
+                <a href={`mailto:${CONTACT_INFO.email}`} className="hover:text-brand-gold transition-colors">
+                  {CONTACT_INFO.email}
+                </a>
+              </p>
+              <p>
+                <a href={`tel:${CONTACT_INFO.phone.replace(/\s+/g, '')}`} className="hover:text-brand-gold transition-colors">
+                  {CONTACT_INFO.phone}
+                </a>
+                {CONTACT_INFO.secondaryPhone ? (
+                  <>
+                    {" "}
+                    &amp;
+                    {" "}
+                    <a href={`tel:${CONTACT_INFO.secondaryPhone.replace(/\s+/g, '')}`} className="hover:text-brand-gold transition-colors">
+                      {CONTACT_INFO.secondaryPhone}
+                    </a>
+                  </>
+                ) : null}
+              </p>
+              <p>
+                <a href={CONTACT_INFO.website} target="_blank" rel="noopener noreferrer" className="hover:text-brand-gold transition-colors">
+                  {CONTACT_INFO.website}
+                </a>
+              </p>
+              <p className="leading-relaxed">{CONTACT_INFO.address}</p>
+            </div>
           </div>
 
           <div>
@@ -39,6 +68,11 @@ const Footer: React.FC = () => {
               <li><a href="#privacy" className="hover:text-brand-gold transition-colors">Privacy Policy</a></li>
               <li><button className="hover:text-brand-gold transition-colors">Terms of Service</button></li>
               <li><button className="hover:text-brand-gold transition-colors">PAIA Manual</button></li>
+              <li>
+                <button onClick={openCookieSettings} className="hover:text-brand-gold transition-colors">
+                  Cookie Settings
+                </button>
+              </li>
             </ul>
           </div>
 

@@ -203,7 +203,7 @@ const UnifiedSupportWidget: React.FC = () => {
             );
           }
           if (line.startsWith('* ') || line.startsWith('- ')) {
-            const content = line.replace(/^[\*\-]\s/, '');
+            const content = line.replace(/^[-*]\s/, '');
             return (
               <div key={i} className="flex gap-2 items-start mb-1.5 ml-1 text-brand-900/80">
                 <div className="w-1.5 h-1.5 rounded-full bg-brand-gold mt-1.5 flex-shrink-0"></div>

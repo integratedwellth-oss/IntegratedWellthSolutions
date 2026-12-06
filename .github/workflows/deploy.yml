@@ -9,23 +9,22 @@ jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: |
+            package-lock.json
+            functions/package-lock.json
 
       - name: Install root dependencies
-        run: |
-          rm -rf node_modules package-lock.json
-          npm install
+        run: npm ci
 
       - name: Install functions dependencies
         run: |
           cd functions
-          rm -rf node_modules package-lock.json
-          npm install
+          npm ci
 
       - name: Build Cloud Functions
         run: |
@@ -44,7 +43,7 @@ jobs:
           VITE_RECAPTCHA_SITE_KEY: ${{ secrets.VITE_RECAPTCHA_SITE_KEY }}
 
       - name: Deploy to Firebase Hosting
-        uses: w9jds/firebase-action@v15.15.0
+        uses: w9jds/firebase-action@a1dca4c0e5fc6122087431e4c7ab2733628b7795 # v15.15.0
         with:
           args: deploy --only hosting --force
         env:

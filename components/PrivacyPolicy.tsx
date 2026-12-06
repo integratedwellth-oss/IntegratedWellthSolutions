@@ -46,6 +46,18 @@ const PrivacyPolicy: React.FC = () => {
             <h2 className="text-xl font-bold text-gray-900 mb-2">4. Your Rights</h2>
             <p>You have the right to request access to, correction of, or deletion of your personal data. Contact our Information Officer at info@integratedwellth.co.za.</p>
           </section>
+
+          <section>
+            <h2 className="text-xl font-bold text-gray-900 mb-2">5. Cookies, Consent & Optional Vendors</h2>
+            <p>
+              We use strictly necessary first-party storage to run the site (for example, the initial
+              loader state). With your explicit acceptance we may use optional, non-essential features —
+              for example analytics or optional booking widgets. Third-party scripts (such as booking
+              widgets) are only loaded after you accept; declining them means no such request is made.
+              Fonts are self-hosted, so no third-party font request is made before consent. You can change
+              your choice at any time via the footer&apos;s &quot;Cookie Settings&quot; control.
+            </p>
+          </section>
         </div>
       </div>
     </div>

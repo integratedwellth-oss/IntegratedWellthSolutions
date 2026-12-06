@@ -27,6 +27,17 @@ export default defineConfig({
       input: {
         main: path.resolve(__dirname, 'index.html'),
       },
+      output: {
+        manualChunks(id) {
+          if (!id.includes('node_modules')) return undefined;
+          if (id.includes('swiper')) return 'vendor-swiper';
+          if (id.includes('jspdf')) return 'vendor-jspdf';
+          if (id.includes('firebase')) return 'vendor-firebase';
+          if (id.includes('framer-motion') || id.includes('motion')) return 'vendor-motion';
+          if (id.includes('react') || id.includes('scheduler')) return 'vendor-react';
+          return undefined;
+        },
+      },
     },
   }
 });

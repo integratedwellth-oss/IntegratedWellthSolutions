@@ -24,17 +24,17 @@ Integrated Wellth Solutions (IWS), founded by **Marcia Kgaphola**, provides a ho
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/your-username/integrated-wellth-solutions.git
-   cd integrated-wellth-solutions
+   git clone https://github.com/integratedwellth-oss/IntegratedWellthSolutions.git
+   cd IntegratedWellthSolutions
    ```
 
 2. **Install dependencies**
    ```bash
-   npm install
+   npm ci
    ```
 
 3. **Configure Environment Variables**
-   Create a `.env` file in the root directory and add your keys:
+   Copy `.env.example` to `.env` and fill in real values (never commit real secrets).
    ```env
    API_KEY=your_gemini_api_key
    VITE_FIREBASE_API_KEY=your_key
@@ -48,8 +48,22 @@ Integrated Wellth Solutions (IWS), founded by **Marcia Kgaphola**, provides a ho
    npm run dev
    ```
 
+## 🧪 Quality checks
+
+Run before opening a pull request:
+
+```bash
+npm run typecheck
+npm run lint
+npm test
+npm run audit
+npm run build
+```
+
 ## ⚖️ Legal
 This project complies with POPIA (South Africa) and GDPR regarding data privacy. All financial advice is provided within the framework of registered professional practitioners (CIBA/SARS).
+
+This repository is proprietary software ("All rights reserved") — see [LICENSE](LICENSE).
 
 ---
 © 2026 Integrated Wellth Solutions. All rights reserved.

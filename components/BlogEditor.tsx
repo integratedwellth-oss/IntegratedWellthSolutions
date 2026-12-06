@@ -38,7 +38,7 @@ const BlogEditor: React.FC<BlogEditorProps> = ({ onSave, onClose, initialPost })
       if (line.startsWith('* ') || line.startsWith('- ')) return (
         <div key={i} className="flex gap-2 items-start mb-2 ml-4">
           <div className="w-1.5 h-1.5 rounded-full bg-brand-gold mt-2 flex-shrink-0" />
-          <span className="text-brand-900/80">{line.replace(/^[\*\-]\s/, '')}</span>
+          <span className="text-brand-900/80">{line.replace(/^[-*]\s/, '')}</span>
         </div>
       );
       if (line.trim() === '') return <div key={i} className="h-4" />;

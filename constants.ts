@@ -1,7 +1,9 @@
 export const CONTACT_INFO = {
   email: "enquiries@integratedwellth.co.za",
   phone: "+27 81 235 5910",
-  address: "Pretoria, South Africa",
+  secondaryPhone: "+27 67 055 5941",
+  website: "https://integratedwellth.co.za",
+  address: "574 Fred Messenger Avenue, Pretoria, South Africa and can work remotely",
   calendlyUrl: "https://calendly.com/marcia-kgaphola/new-meeting"
 };
 
