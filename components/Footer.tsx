@@ -19,7 +19,7 @@ const Footer: React.FC = () => {
               Integrated<span className="text-brand-gold">Wellth</span>
             </div>
             <p className="text-gray-400 text-sm leading-relaxed max-w-xs font-medium">
-              Transforming lives through emotional, financial and personal wellness.
+              Accounting, Tax and Advisory.
             </p>
             <div className="space-y-2 text-sm text-gray-400">
               <p>
