@@ -31,16 +31,6 @@ const Footer: React.FC = () => {
                 <a href={`tel:${CONTACT_INFO.phone.replace(/\s+/g, '')}`} className="hover:text-brand-gold transition-colors">
                   {CONTACT_INFO.phone}
                 </a>
-                {CONTACT_INFO.secondaryPhone ? (
-                  <>
-                    {" "}
-                    &amp;
-                    {" "}
-                    <a href={`tel:${CONTACT_INFO.secondaryPhone.replace(/\s+/g, '')}`} className="hover:text-brand-gold transition-colors">
-                      {CONTACT_INFO.secondaryPhone}
-                    </a>
-                  </>
-                ) : null}
               </p>
               <p>
                 <a href={CONTACT_INFO.website} target="_blank" rel="noopener noreferrer" className="hover:text-brand-gold transition-colors">
