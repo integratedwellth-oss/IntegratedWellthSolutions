@@ -40,8 +40,8 @@ const TeamPage: React.FC = () => {
       
       {/* 1. Cinematic Hero Banner - Adjusted top-alignment to prevent head cropping */}
       <section className="relative h-[65vh] flex items-center justify-center overflow-hidden bg-brand-900">
-        <div className="absolute inset-0 bg-cover bg-no-repeat opacity-40 z-0" style={{ backgroundImage: `url('${TEAM_HERO_IMAGE}')`, backgroundPosition: 'center 10%' }} />
-        <div className="absolute inset-0 bg-gradient-to-b from-brand-900/50 via-brand-900/85 to-brand-900 z-10" />
+        <div className="absolute inset-0 bg-cover bg-no-repeat opacity-70 z-0" style={{ backgroundImage: `url('${TEAM_HERO_IMAGE}')`, backgroundPosition: 'center 10%' }} />
+        <div className="absolute inset-0 bg-gradient-to-b from-brand-900/30 via-brand-900/60 to-brand-900 z-10" />
         <div className="relative z-20 max-w-5xl mx-auto px-6 text-center space-y-6">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#d4af37]/30 bg-[#d4af37]/10 mb-2">
             <ShieldCheck size={14} className="text-[#d4af37] animate-pulse" />
