@@ -19,6 +19,31 @@ const Home: React.FC<HomeProps> = ({ onOpenAssessment }) => {
   return (
     <div className="space-y-0 bg-white">
       <Hero />
+
+      {/* Vision & Mission */}
+      <section id="vision-mission" className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-8">
+          <RevealOnScroll>
+            <div className="h-full p-10 rounded-[2rem] border border-brand-900/10 bg-brand-50/50">
+              <p className="text-[10px] font-black uppercase tracking-[0.4em] text-brand-gold mb-4">The Vision</p>
+              <h2 className="text-2xl font-black text-brand-900 mb-4 tracking-tight">Where We Are Going</h2>
+              <p className="text-brand-900/70 leading-relaxed">
+                To be the leading holistic empowerment partner in Africa, driving financial confidence, emotional resilience, and professional excellence.
+              </p>
+            </div>
+          </RevealOnScroll>
+          <RevealOnScroll delay={0.15}>
+            <div className="h-full p-10 rounded-[2rem] border border-brand-900/10 bg-brand-900 text-white">
+              <p className="text-[10px] font-black uppercase tracking-[0.4em] text-brand-gold mb-4">The Mission</p>
+              <h2 className="text-2xl font-black mb-4 tracking-tight">What We Do Every Day</h2>
+              <p className="text-white/70 leading-relaxed">
+                To empower clients with integrated solutions that blend high-tech financial management, behavioral intelligence, and professional development.
+              </p>
+            </div>
+          </RevealOnScroll>
+        </div>
+      </section>
+
       <TrustedBy />
       <NewsTicker />
 

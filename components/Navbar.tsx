@@ -24,6 +24,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
   };
 
   const navLinks = [
+    { label: 'HOME', hash: '#home' },
     { label: 'PROTOCOL', hash: '#protocol' },
     { label: 'SERVICES', hash: '#services' },
     { label: 'CALENDAR', hash: '#compliance-calendar' },

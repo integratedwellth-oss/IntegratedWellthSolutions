@@ -27,7 +27,7 @@ const TEAM_MEMBERS = [
   {
     name: "Lazarus Kaseke",
     role: "Chartered Accountant (SA)",
-    credentials: "CA (SA) · Forensic Auditor · Corporate Governance Advisor",
+    credentials: "CA (SA) · Corporate Governance Advisor",
     bio: "Specializing in corporate taxation, forensic audits, robust financial controls, and corporate governance for high-growth enterprises.",
     image: "https://res.cloudinary.com/dka0498ns/image/upload/v1766069615/Lazarus_Kaseke._CA_SA_sbcpnw.jpg",
     email: "info@integratedwellth.co.za"

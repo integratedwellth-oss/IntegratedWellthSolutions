@@ -47,7 +47,7 @@ import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 export interface ServiceItem {
   id: string;
   code: string;
-  category: 'core' | 'pathway' | 'payg';
+  category: 'core' | 'pathway' | 'payg' | 'consultation';
   title: string;
   subtitle: string;
   description: string;
@@ -407,6 +407,39 @@ const PAYG_SERVICES: ServiceItem[] = [
   }
 ];
 
+// 4. Consultations & Diagnostics
+const CONSULTATION_SERVICES: ServiceItem[] = [
+  {
+    id: 'cons_consultation',
+    code: 'CONS-01',
+    category: 'consultation',
+    title: 'Strategy Consultation',
+    subtitle: 'Speak directly with a Chartered Business Accountant',
+    description: 'One-on-one advisory session on your finances, compliance, tax or growth strategy. Billed per hour.',
+    type: 'turnaround',
+    turnaround: 'Same day',
+    regularPrice: 500,
+    specialPrice: 500,
+    savingsLabel: 'Per hour',
+    modules: ['Financial & Tax Advisory', 'Compliance Review', 'Action Plan'],
+    requirements: 'Your latest financials or a summary of your question.'
+  },
+  {
+    id: 'cons_diagnosis',
+    code: 'CONS-02',
+    category: 'consultation',
+    title: 'Diagnosis / Assessment',
+    subtitle: 'Full financial health & compliance check-up',
+    description: 'Structured diagnostic of your business: cash flow, compliance exposure, tax risk and a prioritised action plan.',
+    type: 'turnaround',
+    turnaround: '3–5 days',
+    regularPrice: 1500,
+    specialPrice: 1500,
+    modules: ['Financial Health Score', 'Risk & Compliance Expos', 'Written Battle Plan'],
+    requirements: 'Management accounts or bank statements, entity registration documents.'
+  }
+];
+
 // Why This Works & Risks Data (From Playbook)
 const WHY_THIS_WORKS = [
   {
@@ -449,7 +482,7 @@ const ServicesPage: React.FC = () => {
 
   // Selected Services in Catalogue (Set of IDs)
   const [selectedIds, setSelectedIds] = useState<string[]>(['monthly_rev']); // Default recommended selected
-  const [selectedCategoryTab, setSelectedCategoryTab] = useState<'all' | 'core' | 'payg'>('all');
+  const [selectedCategoryTab, setSelectedCategoryTab] = useState<'all' | 'core' | 'payg' | 'consultation'>('all');
   const [searchQuery, setSearchQuery] = useState('');
 
   // Conversational Multi-Step Wizard States
@@ -485,6 +518,7 @@ const ServicesPage: React.FC = () => {
     const map = new Map<string, ServiceItem>();
     CORE_PACKAGES.forEach(p => map.set(p.id, p));
     PAYG_SERVICES.forEach(p => map.set(p.id, p));
+    CONSULTATION_SERVICES.forEach(p => map.set(p.id, p));
     SOVEREIGNTY_PATHWAYS.forEach(p => {
       map.set(p.id, {
         id: p.id,
@@ -512,6 +546,9 @@ const ServicesPage: React.FC = () => {
     }
     if (selectedCategoryTab === 'all' || selectedCategoryTab === 'payg') {
       list = [...list, ...PAYG_SERVICES];
+    }
+    if (selectedCategoryTab === 'all' || selectedCategoryTab === 'consultation') {
+      list = [...list, ...CONSULTATION_SERVICES];
     }
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase();
@@ -1126,7 +1163,8 @@ const ServicesPage: React.FC = () => {
                 {[
                   { key: 'all', label: 'All' },
                   { key: 'core', label: 'Core Packages' },
-                  { key: 'payg', label: 'Pay-As-You-Go' }
+                  { key: 'payg', label: 'Pay-As-You-Go' },
+                  { key: 'consultation', label: 'Consultation' }
                 ].map(tab => (
                   <button
                     key={tab.key}

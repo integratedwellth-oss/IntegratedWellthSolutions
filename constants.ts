@@ -7,6 +7,7 @@ export const CONTACT_INFO = {
 };
 
 export const NAV_LINKS = [
+  { label: 'Home', hash: '#home' },
   { label: 'How We Work', hash: '#protocol' },
   { label: 'Services', hash: '#services' },
   { label: 'Who We Help', hash: '#who-we-help' },
