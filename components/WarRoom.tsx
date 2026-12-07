@@ -454,7 +454,7 @@ const WarRoom: React.FC = () => {
                 <a href="https://calendly.com/marcia-kgaphola/new-meeting" style="background-color: #134e4a; color: #ffffff; padding: 12px 24px; text-decoration: none; border-radius: 4px; font-weight: bold; display: inline-block;">Schedule Discovery Consultation</a>
               </p>
               <p style="font-size: 12px; color: #94a3b8; margin-top: 32px; border-top: 1px solid #e2e8f0; padding-top: 16px;">
-                Integrated Wellth Solutions · Chartered Business Accountants (CIBA) · Registered Tax Practitioners (SAIT)
+                Integrated Wellth Solutions · CIBA · SARS
               </p>
             </div>`
           }
@@ -483,7 +483,7 @@ const WarRoom: React.FC = () => {
                 <ShieldCheck size={14} className="text-teal-700" /> Executive Advisory & Diagnostic Center
               </span>
               <span className="text-xs text-stone-600 font-medium">
-                CIBA · SAIT · SAICA Accredited Practice
+                CIBA · SARS
               </span>
             </div>
 
