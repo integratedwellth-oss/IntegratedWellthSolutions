@@ -15,7 +15,8 @@ import {
   FileText
 } from 'lucide-react';
 import { getFirebaseDb } from '../firebaseConfig';
-import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
+import { collection, addDoc, doc, setDoc, serverTimestamp } from 'firebase/firestore';
+import { emailRegistrationKey } from '../services/emailIdentity';
 
 interface ServiceOption {
   name: string;
@@ -169,7 +170,10 @@ export const ServicesJourney: React.FC = () => {
             .join(', ');
         }
 
-        await addDoc(collection(db, 'workshop_registrations'), {
+        // One registration per email: document ID is the email hash and
+        // Firestore rules deny updates, so duplicates cannot be created.
+        const registrationId = await emailRegistrationKey(clientInfo.email);
+        await setDoc(doc(db, 'workshop_registrations', registrationId), {
           fullName: clientInfo.fullName,
           email: clientInfo.email,
           cellphone: clientInfo.phone,
