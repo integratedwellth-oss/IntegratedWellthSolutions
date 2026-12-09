@@ -1,6 +1,6 @@
 import type { FC } from 'react';
 import { useState, useEffect, useCallback } from 'react';
-import { onAuthStateChanged, type User } from 'firebase/auth';
+import { onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, sendPasswordResetEmail, type User } from 'firebase/auth';
 import { auth, db, functions } from '../firebaseConfig';
 import {
   collection,
@@ -57,6 +57,10 @@ const Dashboard: FC = () => {
   const [activeTab, setActiveTab] = useState<TabKey>('warroom');
   const [loading, setLoading] = useState(true);
   const [selectedLead, setSelectedLead] = useState<LeadItem | null>(null);
+  const [loginEmail, setLoginEmail] = useState('');
+  const [loginPassword, setLoginPassword] = useState('');
+  const [loginError, setLoginError] = useState<string | null>(null);
+  const [loginBusy, setLoginBusy] = useState(false);
 
   // ─── Check auth state ───
   useEffect(() => {
@@ -138,6 +142,51 @@ const Dashboard: FC = () => {
     } catch (error) {
       console.error('Verification failed', error);
       alert('Failed to verify registration.');
+    }
+  };
+
+  const handleEmailLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!auth) return;
+    setLoginBusy(true);
+    setLoginError(null);
+    try {
+      await signInWithEmailAndPassword(auth, loginEmail.trim(), loginPassword);
+    } catch (err: any) {
+      const code = err?.code || '';
+      setLoginError(
+        code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found'
+          ? 'Invalid email or password.'
+          : err?.message || 'Sign-in failed.'
+      );
+    } finally {
+      setLoginBusy(false);
+    }
+  };
+
+  const handleGoogleLogin = async () => {
+    if (!auth) return;
+    setLoginBusy(true);
+    setLoginError(null);
+    try {
+      await signInWithPopup(auth, new GoogleAuthProvider());
+    } catch (err: any) {
+      setLoginError(err?.message || 'Google sign-in failed.');
+    } finally {
+      setLoginBusy(false);
+    }
+  };
+
+  const handlePasswordReset = async () => {
+    if (!auth || !loginEmail.trim()) {
+      setLoginError('Enter your email first, then request a reset.');
+      return;
+    }
+    try {
+      await sendPasswordResetEmail(auth, loginEmail.trim());
+      setLoginError('Password reset email sent.');
+    } catch (err: any) {
+      setLoginError(err?.message || 'Could not send reset email.');
     }
   };
 
@@ -256,13 +305,60 @@ const Dashboard: FC = () => {
     );
   }
 
-  if (!user) {
+  if (!user || user.isAnonymous) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <div className="text-center bg-white p-10 rounded-2xl shadow-lg max-w-md">
-          <h2 className="text-2xl font-bold text-[#134e4a]">Admin Hub Access</h2>
-          <p className="mt-4 text-gray-600">Please sign in to continue.</p>
-        </div>
+      <div className="min-h-screen flex items-center justify-center bg-gray-50 p-6">
+        <form onSubmit={handleEmailLogin} className="bg-white p-10 rounded-2xl shadow-lg max-w-md w-full space-y-4">
+          <div className="text-center mb-2">
+            <h2 className="text-2xl font-bold text-[#134e4a]">Admin Hub Access</h2>
+            <p className="mt-2 text-gray-600 text-sm">Sign in to continue.</p>
+          </div>
+          <div>
+            <label className="block text-[11px] font-black uppercase tracking-wider text-[#134e4a] mb-1">Email</label>
+            <input
+              type="email"
+              required
+              value={loginEmail}
+              onChange={(e) => setLoginEmail(e.target.value)}
+              className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50 text-sm focus:bg-white focus:border-[#d4af37] outline-none"
+              placeholder="you@integratedwellth.co.za"
+            />
+          </div>
+          <div>
+            <label className="block text-[11px] font-black uppercase tracking-wider text-[#134e4a] mb-1">Password</label>
+            <input
+              type="password"
+              required
+              value={loginPassword}
+              onChange={(e) => setLoginPassword(e.target.value)}
+              className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50 text-sm focus:bg-white focus:border-[#d4af37] outline-none"
+              placeholder="••••••••"
+            />
+          </div>
+          {loginError && <p className="text-sm text-rose-600">{loginError}</p>}
+          <button
+            type="submit"
+            disabled={loginBusy}
+            className="w-full bg-[#134e4a] text-white font-bold uppercase tracking-widest text-xs py-3.5 rounded-xl hover:bg-[#0f3d3a] disabled:opacity-60 transition-colors"
+          >
+            {loginBusy ? 'Signing in…' : 'Sign in'}
+          </button>
+          <button
+            type="button"
+            onClick={handleGoogleLogin}
+            disabled={loginBusy}
+            className="w-full border border-gray-200 text-[#134e4a] font-bold uppercase tracking-widest text-xs py-3.5 rounded-xl hover:bg-gray-50 disabled:opacity-60 transition-colors"
+          >
+            Continue with Google
+          </button>
+          <button
+            type="button"
+            onClick={handlePasswordReset}
+            className="w-full text-xs text-gray-400 hover:text-[#134e4a] underline"
+          >
+            Forgot password?
+          </button>
+        </form>
       </div>
     );
   }
