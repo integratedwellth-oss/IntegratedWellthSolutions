@@ -364,17 +364,20 @@ export const getAdminData = onCall(
     }
 
     try {
-      const snapshot = await dbAdmin
-        .collection(collectionName)
-        .orderBy("timestamp", "desc")
-        .limit(limit)
-        .get();
+      const snapshot = await dbAdmin.collection(collectionName).limit(limit).get();
 
-      const docs = snapshot.docs.map((doc) => {
-        const data = doc.data();
-        const decrypted = decryptDocumentFields(data);
-        return { id: doc.id, ...decrypted };
-      });
+      const dateOf = (data: any): number => {
+        const value = data.timestamp || data.createdAt || data.submittedAt || data.date;
+        return value?.toMillis ? value.toMillis() : 0;
+      };
+
+      const docs = snapshot.docs
+        .sort((a, b) => dateOf(b.data()) - dateOf(a.data()))
+        .map((doc) => {
+          const data = doc.data();
+          const decrypted = decryptDocumentFields(data);
+          return { id: doc.id, ...decrypted };
+        });
 
       return { data: docs };
     } catch (error: any) {

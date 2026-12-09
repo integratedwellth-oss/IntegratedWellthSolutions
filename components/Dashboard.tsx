@@ -19,11 +19,17 @@ const getAdminData = (data?: any) => functions ? httpsCallable(functions, 'getAd
 interface LeadItem {
   id: string;
   timestamp?: { toDate: () => Date };
+  createdAt?: { toDate: () => Date };
+  submittedAt?: { toDate: () => Date };
   name?: string;
   fullName?: string;
   enterprise?: string;
   businessName?: string;
+  company?: string;
   email?: string;
+  phone?: string;
+  whatsapp?: string;
+  source?: string;
   segment?: string;
   persona?: string;
   eventName?: string;
@@ -152,7 +158,7 @@ const Dashboard: FC = () => {
     if (data.length === 0) {
       return (
         <tr>
-          <td colSpan={activeTab === 'registrations' ? 7 : 5} className="p-6 text-center text-gray-500">
+          <td colSpan={7} className="p-6 text-center text-gray-500">
             No Data Streams for this Segment
           </td>
         </tr>
@@ -213,13 +219,15 @@ const Dashboard: FC = () => {
         onClick={() => setSelectedLead(item)}
       >
         <td className="p-3 text-sm">
-          {item.timestamp?.toDate
-            ? item.timestamp.toDate().toLocaleDateString()
+          {(item.timestamp || item.createdAt || item.submittedAt)?.toDate
+            ? (item.timestamp || item.createdAt || item.submittedAt)!.toDate().toLocaleDateString()
             : 'N/A'}
         </td>
         <td className="p-3 text-sm font-medium">{item.name || item.fullName}</td>
-        <td className="p-3 text-sm">{item.enterprise || item.businessName}</td>
-        <td className="p-3 text-sm">{item.segment || item.persona}</td>
+        <td className="p-3 text-sm">{item.email || '—'}</td>
+        <td className="p-3 text-sm">{item.phone || item.whatsapp || '—'}</td>
+        <td className="p-3 text-sm">{item.enterprise || item.businessName || item.company || '—'}</td>
+        <td className="p-3 text-sm">{item.source || item.segment || item.persona || '—'}</td>
         <td className="p-3 text-sm">
           <button className="text-[#134e4a] hover:text-[#d4af37] text-xs font-medium uppercase tracking-wider">
             View
@@ -233,7 +241,7 @@ const Dashboard: FC = () => {
     if (activeTab === 'registrations') {
       return ['Date', 'Identity', 'Email', 'Business', 'Event', 'Status', 'Action'];
     }
-    return ['Date', 'Identity', 'Business & Event', 'Status / Segment', 'Action'];
+    return ['Date', 'Identity', 'Email', 'Phone', 'Business', 'Source / Segment', 'Action'];
   };
 
   // ─── Loading state ───
@@ -356,8 +364,18 @@ const Dashboard: FC = () => {
                 </button>
               </div>
               <p className="text-sm text-gray-500 mb-4">
-                {selectedLead.enterprise || selectedLead.businessName}
+                {selectedLead.enterprise || selectedLead.businessName || selectedLead.company}
               </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4 text-sm">
+                <div className="bg-gray-50 p-3 rounded-lg">
+                  <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">Email</p>
+                  <p className="text-gray-800 break-all">{selectedLead.email || 'Not provided'}</p>
+                </div>
+                <div className="bg-gray-50 p-3 rounded-lg">
+                  <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">Phone / WhatsApp</p>
+                  <p className="text-gray-800">{selectedLead.phone || selectedLead.whatsapp || 'Not provided'}</p>
+                </div>
+              </div>
               <h4 className="text-sm font-bold text-[#134e4a] uppercase tracking-wider mb-2">
                 Full Discovery Brief
               </h4>
