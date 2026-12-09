@@ -1,6 +1,8 @@
 import { getFirebaseDb, getFirebaseAuth } from '../firebaseConfig';
-import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
+import { doc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { encryptDocumentForWrite } from './secureFirestore';
+import { emailRegistrationKey } from './emailIdentity';
+import { ensureAnonymousUser } from './anonymousAuth';
 
 export interface LeadMagnetSubmission {
   fullName: string;
@@ -26,6 +28,8 @@ export const submitLeadMagnet = async (submission: LeadMagnetSubmission): Promis
     const db = getFirebaseDb();
     const auth = getFirebaseAuth();
 
+    await ensureAnonymousUser();
+
     if (db) {
       const currentUserId = auth?.currentUser?.uid || 'anonymous-lead';
       const rawDoc = {
@@ -48,7 +52,9 @@ export const submitLeadMagnet = async (submission: LeadMagnetSubmission): Promis
         ['email', 'phone']
       );
 
-      await addDoc(collection(db, 'war_room_leads'), encryptedDoc);
+      // One lead document per email (rules deny updates, so a repeat is rejected).
+      const leadId = await emailRegistrationKey(submission.email);
+      await setDoc(doc(db, 'war_room_leads', leadId), encryptedDoc);
     }
 
     return {

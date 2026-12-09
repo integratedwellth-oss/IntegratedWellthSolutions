@@ -22,7 +22,9 @@ import {
 } from 'lucide-react';
 import RevealOnScroll from './RevealOnScroll';
 import { db } from '../firebaseConfig';
-import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
+import { collection, addDoc, doc, setDoc, serverTimestamp } from 'firebase/firestore';
+import { emailRegistrationKey } from '../services/emailIdentity';
+import { ensureAnonymousUser } from '../services/anonymousAuth';
 
 // -------------------------------------------------------------
 // SECTION DEFINITIONS & DATA
@@ -421,7 +423,10 @@ const WarRoom: React.FC = () => {
 
     try {
       if (db) {
-        await addDoc(collection(db, 'war_room_leads'), {
+        await ensureAnonymousUser();
+        // One lead document per email (rules deny updates, so a repeat is rejected).
+        const leadId = await emailRegistrationKey(formData.workEmail);
+        await setDoc(doc(db, 'war_room_leads', leadId), {
           name: formData.fullName,
           company: formData.companyName,
           email: formData.workEmail,
@@ -437,6 +442,7 @@ const WarRoom: React.FC = () => {
         // Email dispatch
         await addDoc(collection(db, 'mail'), {
           to: formData.workEmail,
+          expiresAt: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
           message: {
             subject: `[CONFIDENTIAL] Financial Health & Compliance Assessment: ${formData.companyName}`,
             html: `<div style="font-family: Arial, sans-serif; color: #1e293b; max-width: 640px; margin: 0 auto; padding: 24px; border: 1px solid #e2e8f0; border-radius: 8px;">

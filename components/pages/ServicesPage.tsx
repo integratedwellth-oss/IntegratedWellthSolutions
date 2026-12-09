@@ -39,6 +39,7 @@ import {
 import { db, storage } from '../../firebaseConfig';
 import { collection, addDoc, doc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { emailRegistrationKey } from '../../services/emailIdentity';
+import { ensureAnonymousUser } from '../../services/anonymousAuth';
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 
 // -------------------------------------------------------------
@@ -621,6 +622,7 @@ const ServicesPage: React.FC = () => {
       const selectedNames = summaryCalculations.items.map(i => `${i.title} (R${i.specialPrice})`).join(', ');
 
       if (db) {
+        await ensureAnonymousUser();
         // One registration per email: document ID is the email hash and
         // Firestore rules deny updates, so duplicates cannot be created.
         const registrationId = await emailRegistrationKey(formData.email);
@@ -645,6 +647,7 @@ const ServicesPage: React.FC = () => {
         // Trigger confirmation mail if mail collection exists
         await addDoc(collection(db, 'mail'), {
           to: formData.email,
+          expiresAt: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
           message: {
             subject: `IWS Service Configuration Received: ${formData.businessName || formData.fullName}`,
             html: `<div style="font-family:sans-serif;color:#134e4a;padding:24px;max-width:600px;margin:0 auto;border:1px solid #e5e7eb;border-radius:16px;">

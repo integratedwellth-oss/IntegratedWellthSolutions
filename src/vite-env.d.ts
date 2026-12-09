@@ -26,6 +26,7 @@ declare module 'firebase/auth' {
   export const signInWithPopup: any;
   export const signInWithEmailAndPassword: any;
   export const createUserWithEmailAndPassword: any;
+  export const signInAnonymously: any;
   export const signOut: any;
   export type User = any;
   export type Auth = any;

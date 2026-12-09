@@ -3,6 +3,7 @@ import { db, storage } from '../firebaseConfig';
 import { doc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { emailRegistrationKey } from '../services/emailIdentity';
+import { ensureAnonymousUser } from '../services/anonymousAuth';
 import { CheckCircle, ArrowRight, ArrowLeft, Upload } from 'lucide-react';
 
 interface Props {
@@ -66,6 +67,7 @@ const WorkshopRegistrationForm = ({
       }
 
       if (db) {
+        await ensureAnonymousUser();
         // One registration per email: the document ID is the email hash and
         // Firestore rules deny updates, so a second registration cannot exist.
         const registrationId = await emailRegistrationKey(formData.email);
