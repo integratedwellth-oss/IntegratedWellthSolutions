@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import Button from './Button';
 import { readConsent, saveConsent } from '../src/consent';
+import { initAnalytics } from '../src/analytics';
 
 const CookieConsent: React.FC = () => {
   const [record, setRecord] = useState(() => readConsent());
@@ -13,6 +14,7 @@ const CookieConsent: React.FC = () => {
 
   const accept = useCallback(() => {
     saveConsent('accepted');
+    initAnalytics();
     setRecord(readConsent());
   }, []);
 

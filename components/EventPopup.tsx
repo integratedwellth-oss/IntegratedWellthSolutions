@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { X, ArrowRight, Download, CheckCircle2, ShieldCheck, Sparkles, Lock, FileCheck } from 'lucide-react';
 import { downloadFounderChecklistPDF } from '../services/exportService';
 import { submitLeadMagnet } from '../services/leadMagnetService';
 import { CONTACT_INFO } from '../constants';
+import { trackEvent } from '../src/analytics';
 
 interface EventPopupProps {
   isOpen: boolean;
@@ -19,7 +20,16 @@ const EventPopup: React.FC<EventPopupProps> = ({ isOpen, onClose }) => {
 
   const CHECKLIST_IMAGE_URL = "https://res.cloudinary.com/dux7wudkk/image/upload/v1787250364/IntegratedWellthSolutions_Founder_Financial_Self_Care_Checklist_oechfv.png";
 
+  useEffect(() => {
+    if (isOpen) trackEvent('popup_shown', { popup: 'founder_checklist' });
+  }, [isOpen]);
+
   if (!isOpen) return null;
+
+  const handleClose = () => {
+    if (!isSuccess) trackEvent('popup_dismissed', { popup: 'founder_checklist' });
+    onClose();
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -36,6 +46,8 @@ const EventPopup: React.FC<EventPopupProps> = ({ isOpen, onClose }) => {
 
     // Trigger instant PDF download
     downloadFounderChecklistPDF(fullName);
+    trackEvent('popup_submitted', { popup: 'founder_checklist' });
+    trackEvent('checklist_downloaded', { source: 'popup' });
 
     setIsSubmitting(false);
     setIsSuccess(true);
@@ -49,13 +61,13 @@ const EventPopup: React.FC<EventPopupProps> = ({ isOpen, onClose }) => {
   return (
     <div className="fixed inset-0 z-[1000] flex items-center justify-center p-3 sm:p-6 bg-brand-900/90 backdrop-blur-xl animate-fadeIn">
       {/* Background click overlay */}
-      <div className="absolute inset-0" onClick={onClose}></div>
+      <div className="absolute inset-0" onClick={handleClose}></div>
 
       <div className="relative bg-white rounded-[2rem] md:rounded-[2.5rem] w-full max-w-4xl flex flex-col md:flex-row overflow-hidden shadow-2xl z-10 border border-brand-gold/30">
         
         {/* Close Button */}
         <button 
-          onClick={onClose}
+          onClick={handleClose}
           className="absolute top-4 right-4 z-50 p-2.5 bg-slate-100/90 hover:bg-brand-900 hover:text-white rounded-full transition-all text-brand-900 shadow-md"
           aria-label="Close popup"
         >
