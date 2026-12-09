@@ -14,7 +14,7 @@ const ADMIN_EMAILS = [
  * Only existing admins (by email or existing claim) can call this.
  */
 export const setAdminClaim = onCall(
-  { region: "us-central1", cors: ["https://integratedwellthsolutions.web.app", "https://integratedwellthsolutions.firebaseapp.com"] },
+  { region: "us-central1", cors: ["https://integratedwellthsolutions.web.app", "https://integratedwellthsolutions.firebaseapp.com", "https://integratedwellth.co.za", "https://www.integratedwellth.co.za"] },
   async (request) => {
     const callerUid = request.auth?.uid;
     const targetEmail = (request.data.email as string)?.toLowerCase().trim();
@@ -58,7 +58,7 @@ export const setAdminClaim = onCall(
  * Removes the admin custom claim from a user.
  */
 export const removeAdminClaim = onCall(
-  { region: "us-central1", cors: ["https://integratedwellthsolutions.web.app", "https://integratedwellthsolutions.firebaseapp.com"] },
+  { region: "us-central1", cors: ["https://integratedwellthsolutions.web.app", "https://integratedwellthsolutions.firebaseapp.com", "https://integratedwellth.co.za", "https://www.integratedwellth.co.za"] },
   async (request) => {
     const callerUid = request.auth?.uid;
     const targetEmail = (request.data.email as string)?.toLowerCase().trim();
@@ -107,7 +107,7 @@ export const removeAdminClaim = onCall(
  * Gets the caller's own claims (for client-side admin detection).
  */
 export const getMyClaims = onCall(
-  { region: "us-central1", cors: ["https://integratedwellthsolutions.web.app", "https://integratedwellthsolutions.firebaseapp.com"] },
+  { region: "us-central1", cors: ["https://integratedwellthsolutions.web.app", "https://integratedwellthsolutions.firebaseapp.com", "https://integratedwellth.co.za", "https://www.integratedwellth.co.za"] },
   async (request) => {
     const callerUid = request.auth?.uid;
     if (!callerUid) {
