@@ -86,8 +86,16 @@ const Dashboard: FC = () => {
         };
         setIsAdmin(result.data.admin === true);
       } catch (err) {
-        console.error('Failed to verify admin claims:', err);
-        setIsAdmin(false);
+        // getMyClaims may be unreachable from some origins; a successful
+        // admin data probe proves admin access just as well.
+        console.warn('Claims check unavailable, probing admin data access:', err);
+        try {
+          await getAdminData({ collection: 'war_room_leads', limit: 1 });
+          setIsAdmin(true);
+        } catch (probeErr) {
+          console.error('Admin access probe failed:', probeErr);
+          setIsAdmin(false);
+        }
       } finally {
         setCheckingAdmin(false);
       }
