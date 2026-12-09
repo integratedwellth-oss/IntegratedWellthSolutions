@@ -55,14 +55,14 @@ const init = (): FirebaseHandles | null => {
   try {
     const app = initializeApp(config);
 
-    // App Check: optional, only if a valid reCAPTCHA site key is set
+    // App Check: optional, only if a valid reCAPTCHA Enterprise site key is set
     const recaptchaKey = import.meta.env.VITE_RECAPTCHA_SITE_KEY;
     if (recaptchaKey && recaptchaKey !== 'undefined') {
       import('firebase/app-check')
-        .then(({ initializeAppCheck, ReCaptchaV3Provider }) => {
+        .then(({ initializeAppCheck, ReCaptchaEnterpriseProvider }) => {
           try {
             initializeAppCheck(app, {
-              provider: new ReCaptchaV3Provider(recaptchaKey),
+              provider: new ReCaptchaEnterpriseProvider(recaptchaKey),
               isTokenAutoRefreshEnabled: true,
             });
           } catch (e) {
