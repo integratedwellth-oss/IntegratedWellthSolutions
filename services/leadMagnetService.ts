@@ -1,6 +1,5 @@
-import { getFirebaseDb, getFirebaseAuth } from '../firebaseConfig';
+import { getFirebaseDb } from '../firebaseConfig';
 import { doc, setDoc, serverTimestamp } from 'firebase/firestore';
-import { encryptDocumentForWrite } from './secureFirestore';
 import { emailRegistrationKey } from './emailIdentity';
 import { ensureAnonymousUser } from './anonymousAuth';
 
@@ -26,12 +25,10 @@ export const submitLeadMagnet = async (submission: LeadMagnetSubmission): Promis
 
     // 2. Push to Firestore if configured
     const db = getFirebaseDb();
-    const auth = getFirebaseAuth();
 
     await ensureAnonymousUser();
 
     if (db) {
-      const currentUserId = auth?.currentUser?.uid || 'anonymous-lead';
       const rawDoc = {
         fullName: submission.fullName,
         email: submission.email,
@@ -45,16 +42,10 @@ export const submitLeadMagnet = async (submission: LeadMagnetSubmission): Promis
         campaign: 'founders_financial_self_care_2026'
       };
 
-      const encryptedDoc = await encryptDocumentForWrite(
-        'war_room_leads',
-        rawDoc,
-        currentUserId,
-        ['email', 'phone']
-      );
-
       // One lead document per email (rules deny updates, so a repeat is rejected).
+      // Sensitive fields are encrypted server-side by the Firestore trigger.
       const leadId = await emailRegistrationKey(submission.email);
-      await setDoc(doc(db, 'war_room_leads', leadId), encryptedDoc);
+      await setDoc(doc(db, 'war_room_leads', leadId), rawDoc);
     }
 
     return {
