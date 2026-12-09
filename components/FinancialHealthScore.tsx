@@ -157,6 +157,7 @@ const FinancialHealthScore: React.FC<FinancialHealthScoreProps> = ({ isOpen = tr
 
         await addDoc(collection(db, 'mail'), {
           to: userEmail,
+          expiresAt: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
           message: {
             subject: `Your Financial Health & Compliance Score: ${res.persona}`,
             html: `<h1>Assessment Complete</h1><p>Track: <strong>${track.toUpperCase()}</strong></p><p>Your persona: <strong>${res.persona}</strong></p><p><a href="https://www.integratedwellth.co.za/#my-intel">Access your Client Hub</a></p>`

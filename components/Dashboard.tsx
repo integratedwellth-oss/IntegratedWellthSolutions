@@ -122,6 +122,7 @@ const Dashboard: FC = () => {
       });
       await addDoc(collection(db, 'mail'), {
         to: reg.email,
+        expiresAt: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
         message: {
           subject: 'Your Exclusive Access: IntegratedWellth Governance & Compliance',
           html: `<div style="font-family:sans-serif;max-width:600px;margin:0 auto;"><h2 style="color:#134e4a;">Registration Confirmed</h2><p>Hi ${reg.fullName || reg.name},</p><p>Your payment has been successfully verified.</p><p><strong>Date:</strong> Monday, June 1</p><p><strong>Time:</strong> 4:00 – 5:00pm (UTC)</p><a href="https://meet.google.com/your-meeting-link" style="display:inline-block;background:#134e4a;color:#d4af37;padding:12px 24px;text-decoration:none;border-radius:6px;margin-top:16px;">Join Google Meet Session</a></div>`,

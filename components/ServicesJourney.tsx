@@ -17,6 +17,7 @@ import {
 import { getFirebaseDb } from '../firebaseConfig';
 import { collection, addDoc, doc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { emailRegistrationKey } from '../services/emailIdentity';
+import { ensureAnonymousUser } from '../services/anonymousAuth';
 
 interface ServiceOption {
   name: string;
@@ -172,6 +173,7 @@ export const ServicesJourney: React.FC = () => {
 
         // One registration per email: document ID is the email hash and
         // Firestore rules deny updates, so duplicates cannot be created.
+        await ensureAnonymousUser();
         const registrationId = await emailRegistrationKey(clientInfo.email);
         await setDoc(doc(db, 'workshop_registrations', registrationId), {
           fullName: clientInfo.fullName,
@@ -186,6 +188,7 @@ export const ServicesJourney: React.FC = () => {
 
         await addDoc(collection(db, 'mail'), {
           to: clientInfo.email,
+          expiresAt: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
           message: {
             subject: `IWS Sovereignty Proposal Request: ${clientInfo.businessName || clientInfo.fullName}`,
             html: `<h1>Proposal Request Received</h1><p>Hi ${clientInfo.fullName},</p><p>We have received your selection (${selectedDetails}). A Wellth Advisor will send your tailored proposal within 1 business day.</p>`
