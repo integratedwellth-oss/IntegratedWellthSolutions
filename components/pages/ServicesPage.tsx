@@ -37,7 +37,8 @@ import {
   CheckCircle
 } from 'lucide-react';
 import { db, storage } from '../../firebaseConfig';
-import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
+import { collection, addDoc, doc, setDoc, serverTimestamp } from 'firebase/firestore';
+import { emailRegistrationKey } from '../../services/emailIdentity';
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 
 // -------------------------------------------------------------
@@ -620,7 +621,10 @@ const ServicesPage: React.FC = () => {
       const selectedNames = summaryCalculations.items.map(i => `${i.title} (R${i.specialPrice})`).join(', ');
 
       if (db) {
-        await addDoc(collection(db, 'workshop_registrations'), {
+        // One registration per email: document ID is the email hash and
+        // Firestore rules deny updates, so duplicates cannot be created.
+        const registrationId = await emailRegistrationKey(formData.email);
+        await setDoc(doc(db, 'workshop_registrations', registrationId), {
           fullName: formData.fullName,
           email: formData.email,
           businessName: formData.businessName,

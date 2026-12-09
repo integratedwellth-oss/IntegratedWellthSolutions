@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { db, storage } from '../firebaseConfig';
-import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
+import { doc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
+import { emailRegistrationKey } from '../services/emailIdentity';
 import { CheckCircle, ArrowRight, ArrowLeft, Upload } from 'lucide-react';
 
 interface Props {
@@ -65,7 +66,10 @@ const WorkshopRegistrationForm = ({
       }
 
       if (db) {
-        await addDoc(collection(db, 'workshop_registrations'), {
+        // One registration per email: the document ID is the email hash and
+        // Firestore rules deny updates, so a second registration cannot exist.
+        const registrationId = await emailRegistrationKey(formData.email);
+        await setDoc(doc(db, 'workshop_registrations', registrationId), {
           fullName: formData.fullName,
           cellphone: formData.cellphone,
           email: formData.email,
