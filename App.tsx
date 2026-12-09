@@ -9,6 +9,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import CookieConsent from './components/CookieConsent';
 import EventPopup from './components/EventPopup';
+import { initAnalytics } from './src/analytics';
 
 const Home = React.lazy(() => import('./components/pages/Home'));
 const LandingPage = React.lazy(() => import('./components/pages/LandingPage'));
@@ -42,6 +43,11 @@ const App: React.FC = () => {
   const [showAssessmentModal, setShowAssessmentModal] = useState(false);
   const [showEventPopup, setShowEventPopup] = useState(false);
   const [hideAlertBar, setHideAlertBar] = useState(false);
+
+  // Load GA4 only if the visitor already accepted optional cookies.
+  useEffect(() => {
+    initAnalytics();
+  }, []);
 
   useEffect(() => {
     let popupTimer: number | undefined;
