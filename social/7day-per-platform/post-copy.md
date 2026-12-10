@@ -64,7 +64,22 @@ File naming: `{platform}-day{1-7}-post{1-2}.png`, e.g. `linkedin-day3-post2.png`
 
 **WhatsApp broadcasts:** use the Week 2 pack broadcasts for D1P1 (R600K Trap), D2P1/P2 (War Room + reveal), D3P1 (Unpopular Opinion) and D4P2 (Never be surprised) — full text in `IWS_Week2_Content_Pack.md` as supplied.
 
-## Video assets (use as the video posts for the week)
+## Video posts — Reels / TikTok (1080 × 1920 edits in `videos/`)
+
+Edited from the supplied clips with branded hook text and WhatsApp CTA burned in.
+Post natively as Instagram Reels / TikTok / LinkedIn video / WhatsApp Status.
+
+1. **`videos/reel-repairing-books.mp4`** (12s, portrait source)
+   On-screen: "REPAIRING BOOKS / LINE BY LINE — Calm. Before SARS asks."
+   Caption: This is what fixing your books actually looks like — calm, line by line, before SARS asks. WhatsApp 067 055 5941 to book a Financial Health Score.
+   Suggested slot: Day 2 reveal (after the War Room poll) or Day 6.
+
+2. **`videos/reel-goals-client.mp4`** (24s, landscape source in blurred-fill vertical)
+   On-screen: "SETTING GOALS / BEFORE THE NUMBERS — The Battle Plan starts here."
+   Caption: Goals first, then the numbers to prove them. That's the Battle Plan in action. WhatsApp 067 055 5941 to book yours.
+   Suggested slot: Day 6 Battle Plan.
+
+## Video assets (originals)
 
 In `social/assets/new/videos/` (poster stills used inside graphics):
 
