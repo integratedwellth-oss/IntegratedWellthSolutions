@@ -2,10 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { Menu, X, ShieldAlert } from 'lucide-react';
 import { auth } from '../firebaseConfig';
 import { onAuthStateChanged } from 'firebase/auth';
+import { useSiteSettings } from '../src/cms/ContentProvider';
 
 interface NavbarProps { onNavigate: (view: string) => void; }
 
 const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
+  const settings = useSiteSettings();
   const [activeHash, setActiveHash] = useState('#home');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -23,18 +25,15 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
     setIsMobileMenuOpen(false);
   };
 
-  const navLinks = [
-    { label: 'HOME', hash: '#home' },
-    { label: 'PROTOCOL', hash: '#protocol' },
-    { label: 'SERVICES', hash: '#services' },
-    { label: 'CALENDAR', hash: '#compliance-calendar' },
-    { label: 'TEAM', hash: '#team' },
-    { label: 'BLOG', hash: '#blog' },
-    { label: 'GALLERY', hash: '#gallery' },
-  ];
+  const navLinks = settings.navLinks;
+  const LOGO_URL = settings.logoUrl;
 
-  const LOGO_URL =
-    'https://res.cloudinary.com/dka0498ns/image/upload/v1765747786/favicon_ofkkb1.png';
+  const brand = settings.brandName;
+  const accent = settings.brandAccent;
+  const accentIndex = accent ? brand.toLowerCase().indexOf(accent.toLowerCase()) : -1;
+  const brandPrefix = accentIndex >= 0 ? brand.slice(0, accentIndex) : brand;
+  const brandAccent = accentIndex >= 0 ? brand.slice(accentIndex, accentIndex + accent.length) : '';
+  const brandSuffix = accentIndex >= 0 ? brand.slice(accentIndex + accent.length) : '';
 
   return (
     <>
@@ -46,11 +45,12 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
             onClick={() => handleLinkClick('#home')}
           >
             <div className="w-10 h-10 bg-white border-2 border-brand-900 rounded-lg flex items-center justify-center p-1">
-              <img src={LOGO_URL} alt="IWS Logo" className="w-full h-full object-contain" />
+              <img src={LOGO_URL} alt={`${settings.brandName} Logo`} className="w-full h-full object-contain" />
             </div>
-            <div className="flex font-black text-sm tracking-tighter">
-              <span className="text-brand-900">INTEGRATED</span>
-              <span className="text-brand-gold ml-1">WELLTH</span>
+            <div className="flex font-black text-sm tracking-tighter uppercase">
+              <span className="text-brand-900">{brandPrefix}</span>
+              <span className="text-brand-gold ml-1">{brandAccent}</span>
+              {brandSuffix && <span className="text-brand-900 ml-1">{brandSuffix}</span>}
             </div>
           </div>
 

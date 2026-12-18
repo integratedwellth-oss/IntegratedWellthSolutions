@@ -9,13 +9,14 @@ import { Sparkles, HeartHandshake } from 'lucide-react';
 import StrategicJourney from '../StrategicJourney';
 import Testimonials from '../Testimonials';
 import Gallery from '../Gallery';
-import { CONTACT_INFO } from '../../constants';
+import { useContactInfo } from '../../src/cms/ContentProvider';
 
 interface HomeProps {
   onOpenAssessment: () => void;
 }
 
 const Home: React.FC<HomeProps> = ({ onOpenAssessment }) => {
+  const CONTACT_INFO = useContactInfo();
   return (
     <div className="space-y-0 bg-white">
       <Hero />

@@ -1,8 +1,9 @@
 import React from 'react';
 import { Mail, Phone, MapPin, Clock } from 'lucide-react';
-import { CONTACT_INFO } from '../constants';
+import { useContactInfo } from '../src/cms/ContentProvider';
 
 const Contact: React.FC = () => {
+  const CONTACT_INFO = useContactInfo();
   return (
     <section id="contact" className="py-20 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

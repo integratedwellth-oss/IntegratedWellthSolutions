@@ -1,60 +1,32 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 // Re-import Swiper modules for carousel functionality
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Pagination, Navigation, Autoplay } from 'swiper/modules';
 import { ArrowUpRight, ArrowLeft, ArrowRight } from 'lucide-react';
 import RevealOnScroll from './RevealOnScroll';
+import { useCmsValues } from '../src/cms/ContentProvider';
 
-// RESTORED FULL IMAGE LIST (9 images)
-const IMAGES = [
-  {
-    url: "https://res.cloudinary.com/dka0498ns/image/upload/v1765644818/Accountability_Partnership._SMMEs_review_session._egzihs.jpg",
-    title: "Accountability Review",
-    description: "Deep dive strategy sessions for SMME resilience."
-  },
-  {
-    url: "https://res.cloudinary.com/dka0498ns/image/upload/v1765321879/Integrated_Wellth_-_Women_empowerment_tahf5l.jpg",
-    title: "Women Empowerment",
-    description: "Inspiring growth and leadership."
-  },
-  {
-    url: "https://res.cloudinary.com/dka0498ns/image/upload/v1765321879/Integrated_Wellth_Business_Lunch_raaj59.jpg",
-    title: "Business Networking",
-    description: "Connecting strategy over business lunch."
-  },
-  {
-    url: "https://res.cloudinary.com/dka0498ns/image/upload/v1765321879/Integrated_Wellth_War_room_mfqafl.jpg",
-    title: "The War Room Session",
-    description: "High-fidelity strategic simulation."
-  },
-  {
-    url: "https://res.cloudinary.com/dka0498ns/image/upload/v1765321879/Integrated_Wellth_with_HEIR_pdqsye.jpg",
-    title: "Partnering with HEIR",
-    description: "Collaborative success stories."
-  },
-  {
-    url: "https://res.cloudinary.com/dka0498ns/image/upload/v1765321879/Integrated_Wellth_kids_Miss_Tembisa_oizqwt.jpg",
-    title: "Community Outreach",
-    description: "Supporting the next generation of entrepreneurs."
-  },
-  {
-    url: "https://res.cloudinary.com/dka0498ns/image/upload/v1765321878/Integrated_Wellth_Financial_Literacy._nscht7.jpg",
-    title: "Financial Literacy",
-    description: "Education for sustainable wealth."
-  },
-  {
-    url: "https://res.cloudinary.com/dka0498ns/image/upload/v1765321878/Integrated_Wellth_Financial_Literacy_sessions_gkvdll.jpg",
-    title: "Group Sessions",
-    description: "Interactive learning environments."
-  },
-  {
-    url: "https://res.cloudinary.com/dka0498ns/image/upload/v1765321878/Integrated_Wellth_Miss_Tembisa_lqlxbd.jpg",
-    title: "Miss Tembisa",
-    description: "Celebrating local excellence and partnership."
-  }
-];
+interface GalleryItemValues {
+  [key: string]: unknown;
+  title: string;
+  description: string;
+  image: string;
+  alt?: string;
+  order?: number;
+}
 
 const Gallery: React.FC = () => {
+  const rawItems = useCmsValues<GalleryItemValues>('galleryItems');
+  const IMAGES = useMemo(
+    () =>
+      [...rawItems].sort(
+        (a, b) => (a.order ?? Number.MAX_SAFE_INTEGER) - (b.order ?? Number.MAX_SAFE_INTEGER)
+      ),
+    [rawItems]
+  );
+
+  if (IMAGES.length === 0) return null;
+
   return (
     // BROWN BACKGROUND
     <section id="gallery" className="py-24" style={{ backgroundColor: "#3E2723" }}>
@@ -65,7 +37,7 @@ const Gallery: React.FC = () => {
             <p className="text-brand-gold/80 mt-4 text-lg font-medium">Workshops, strategy sessions, and community impact.</p>
           </div>
         </RevealOnScroll>
-        
+
         {/* CAROUSEL CONTAINER */}
         <div className="relative group">
           <Swiper
@@ -73,7 +45,7 @@ const Gallery: React.FC = () => {
             slidesPerView={1.2}
             centeredSlides={true}
             spaceBetween={20}
-            loop={true}
+            loop={IMAGES.length > 2}
             autoplay={{
               delay: 3500,
               disableOnInteraction: false,
@@ -97,8 +69,8 @@ const Gallery: React.FC = () => {
                     ${isActive ? 'scale-100 opacity-100' : 'scale-90 opacity-70'}
                   `}>
                     <img
-                      src={img.url}
-                      alt={img.title}
+                      src={img.image}
+                      alt={img.alt || img.title}
                       className="w-full h-full object-cover"
                     />
                     <div className={`
@@ -118,12 +90,12 @@ const Gallery: React.FC = () => {
               </SwiperSlide>
             ))}
           </Swiper>
-          
+
           {/* Custom Navigation Buttons (Hidden by default, shown on hover/desktop) */}
-          <button className="custom-prev-gallery absolute left-4 top-1/2 -translate-y-1/2 z-20 bg-white/90 p-4 rounded-full text-brand-900 hover:bg-brand-gold transition-all opacity-0 group-hover:opacity-100">
+          <button className="custom-prev-gallery absolute left-4 top-1/2 -translate-y-1/2 z-20 bg-white/90 p-4 rounded-full text-brand-900 hover:bg-brand-gold transition-all opacity-0 group-hover:opacity-100" aria-label="Previous gallery image">
             <ArrowLeft size={24} />
           </button>
-          <button className="custom-next-gallery absolute right-4 top-1/2 -translate-y-1/2 z-20 bg-white/90 p-4 rounded-full text-brand-900 hover:bg-brand-gold transition-all opacity-0 group-hover:opacity-100">
+          <button className="custom-next-gallery absolute right-4 top-1/2 -translate-y-1/2 z-20 bg-white/90 p-4 rounded-full text-brand-900 hover:bg-brand-gold transition-all opacity-0 group-hover:opacity-100" aria-label="Next gallery image">
             <ArrowRight size={24} />
           </button>
 

@@ -1,14 +1,80 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import RevealOnScroll from '../RevealOnScroll';
 import { ShieldCheck, AlertTriangle, Clock, Building2, User, Landmark, HelpCircle, ChevronDown, ChevronUp } from 'lucide-react';
 import Button from '../Button';
 import BusinessTracker from '../BusinessTracker';
+import { useCmsValues } from '../../src/cms/ContentProvider';
 
-import { SCHEDULE, FAQS } from '../ComplianceCalendarData';
+interface ComplianceDeadlineValues {
+  [key: string]: unknown;
+  month: string;
+  day: string;
+  dueDate: string;
+  entity: string;
+  task: string;
+  risk: string;
+  description: string;
+  order?: number;
+}
+
+interface FaqValues {
+  [key: string]: unknown;
+  question: string;
+  answer: string;
+  category?: string;
+  order?: number;
+}
+
+interface DeadlineItem {
+  day: string;
+  date: string;
+  entity: string;
+  task: string;
+  risk: string;
+  desc: string;
+}
+
+interface ScheduleGroup {
+  month: string;
+  deadlines: DeadlineItem[];
+}
 
 const ComplianceCalendarPage: React.FC = () => {
   const TREE_HERO_URL = 'https://res.cloudinary.com/dka0498ns/image/upload/f_auto,q_auto/v1772373342/Profuse_Beauty_Logo_Tree_z1nc3c.png';
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const rawDeadlines = useCmsValues<ComplianceDeadlineValues>('complianceDeadlines');
+  const rawFaqs = useCmsValues<FaqValues>('faqs');
+
+  const schedule = useMemo<ScheduleGroup[]>(() => {
+    const sorted = [...rawDeadlines].sort(
+      (a, b) => (a.order ?? Number.MAX_SAFE_INTEGER) - (b.order ?? Number.MAX_SAFE_INTEGER)
+    );
+    const groups: ScheduleGroup[] = [];
+    for (const item of sorted) {
+      let group = groups.find((g) => g.month === item.month);
+      if (!group) {
+        group = { month: item.month, deadlines: [] };
+        groups.push(group);
+      }
+      group.deadlines.push({
+        day: item.day,
+        date: item.dueDate,
+        entity: item.entity,
+        task: item.task,
+        risk: item.risk,
+        desc: item.description,
+      });
+    }
+    return groups;
+  }, [rawDeadlines]);
+
+  const faqs = useMemo(
+    () =>
+      [...rawFaqs]
+        .sort((a, b) => (a.order ?? Number.MAX_SAFE_INTEGER) - (b.order ?? Number.MAX_SAFE_INTEGER))
+        .map((faq) => ({ q: faq.question, a: faq.answer })),
+    [rawFaqs]
+  );
 
   const getDaysRemaining = (dateStr?: string) => {
     if (!dateStr) return null;
@@ -55,14 +121,14 @@ const ComplianceCalendarPage: React.FC = () => {
             <Clock className="text-brand-gold opacity-50" size={48} />
           </div>
           <div className="divide-y divide-gray-100">
-            {SCHEDULE.map((monthGroup: any, idx: number) => (
+            {schedule.map((monthGroup, idx) => (
               <div key={idx} className="p-8 md:p-10 hover:bg-gray-50 transition-colors group">
                 <div className="flex flex-col md:flex-row md:items-start gap-8">
                   <div className="md:w-1/4">
                     <h3 className="text-2xl font-black text-brand-900 uppercase tracking-tight">{monthGroup.month}</h3>
                   </div>
                   <div className="md:w-3/4 space-y-6">
-                    {monthGroup.deadlines.map((item: any, i: number) => {
+                    {monthGroup.deadlines.map((item, i) => {
                       const daysLeft = item.date ? getDaysRemaining(item.date) : null;
                       const isUrgent = daysLeft !== null && daysLeft >= 0 && daysLeft <= 30;
 
@@ -120,7 +186,7 @@ const ComplianceCalendarPage: React.FC = () => {
             <p className="text-brand-900/60 mt-4 text-lg">Real-world compliance queries trending in South Africa (2026).</p>
           </div>
           <div className="bg-white rounded-[2rem] shadow-xl border border-brand-900/5 overflow-hidden">
-            {FAQS.map((faq: any, i: number) => (
+            {faqs.map((faq, i) => (
               <div key={i} className="border-b border-brand-900/5 last:border-0">
                 <button onClick={() => setOpenFaq(openFaq === i ? null : i)} className="w-full px-8 py-6 text-left flex justify-between items-start gap-4 hover:bg-brand-50 transition-colors group">
                   <span className={`font-bold text-lg leading-tight ${openFaq === i ? 'text-brand-gold' : 'text-brand-900'}`}>{faq.q}</span>

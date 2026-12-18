@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import RevealOnScroll from '../RevealOnScroll';
 import { 
   ShieldCheck, 
@@ -21,63 +21,35 @@ import {
   AlertCircle,
   ExternalLink
 } from 'lucide-react';
-import { CONTACT_INFO } from '../../constants';
 import { downloadFounderChecklistPDF } from '../../services/exportService';
 import { submitLeadMagnet } from '../../services/leadMagnetService';
+import { useCmsValues, useContactInfo } from '../../src/cms/ContentProvider';
+
+interface ChecklistStepValues {
+  [key: string]: unknown;
+  number: string;
+  title: string;
+  psychology: string;
+  action: string;
+  benefit: string;
+  diagnosticQuestion: string;
+  order?: number;
+}
 
 interface LandingPageProps {
   onOpenAssessment: () => void;
 }
 
-const CHECKLIST_STEPS = [
-  {
-    id: 1,
-    number: "01",
-    title: 'The "Mindful Minute" Cash Flow Check',
-    psychology: "Avoidance breeds anxiety. We fear looking at our bank balances when we don't feel entirely in control of our spending.",
-    action: "Spend exactly 60 seconds each morning reviewing your bank balance and upcoming payments. Awareness is the crucial first step to taking back financial control.",
-    benefit: "Eliminates morning dread and gives proactive clarity before daily operations begin.",
-    diagnosticQuestion: "Do you review your exact business cash balance every single morning?"
-  },
-  {
-    id: 2,
-    number: "02",
-    title: "Strict Boundary Setting (Self vs. Business)",
-    psychology: "Blurred lines between personal and business finances lead to identity enmeshment and extreme tax-season panic.",
-    action: "Audit your accounts today. Ensure zero personal expenses run through the business account. This simple boundary protects your corporate veil and simplifies your financial reporting.",
-    benefit: "Protects your limited liability status under South African company law and simplifies SARS audits.",
-    diagnosticQuestion: "Are your personal and business bank transactions 100% strictly separated?"
-  },
-  {
-    id: 3,
-    number: "03",
-    title: 'The Monthly "Sanity Reconciliation"',
-    psychology: "Unfinished loops drain your cognitive energy. Unreconciled books sit in the back of your mind as a heavy, subconscious weight.",
-    action: "Schedule a non-negotiable 2-hour block by the 5th of every month to reconcile the previous month's bank statements. Treat this appointment as an act of self-care.",
-    benefit: "Closes psychological cognitive debt and prevents chaotic year-end catch-up scrambles.",
-    diagnosticQuestion: "Are your bank recons and general ledger reconciled by the 5th of each month?"
-  },
-  {
-    id: 4,
-    number: "04",
-    title: "Elevating to IFRS for SMEs",
-    psychology: "Imposter syndrome peaks when founders have to present unstandardized financials to a bank, investor, or tender board.",
-    action: 'Shift your mindset from "doing the books for SARS" to "compiling financials for growth." Ensure your AFS complies with the IFRS for SMEs standard to build instant credibility.',
-    benefit: "Unlocks tender approval, bank overdrafts, IDC/NEF funding, and institutional investor trust.",
-    diagnosticQuestion: "Are your Annual Financial Statements prepared to formal IFRS for SMEs standards?"
-  },
-  {
-    id: 5,
-    number: "05",
-    title: 'The "Founder\'s Reward" Protocol',
-    psychology: "Founders who reinvest 100% of revenue and starve themselves build deep resentment towards their own business, inevitably leading to burnout.",
-    action: "Structure a fixed, regular salary for yourself. Factor it into your breakeven analysis. You are your business's most valuable asset—compensate yourself accordingly.",
-    benefit: "Restores founder emotional equilibrium and creates true financial sustainability.",
-    diagnosticQuestion: "Do you draw a regular, budgeted market-related salary from your business?"
-  }
-];
-
 const LandingPage: React.FC<LandingPageProps> = ({ onOpenAssessment }) => {
+  const CONTACT_INFO = useContactInfo();
+  const rawChecklistSteps = useCmsValues<ChecklistStepValues>('checklistSteps');
+  const CHECKLIST_STEPS = useMemo(
+    () =>
+      [...rawChecklistSteps]
+        .sort((a, b) => (a.order ?? Number.MAX_SAFE_INTEGER) - (b.order ?? Number.MAX_SAFE_INTEGER))
+        .map((step, index) => ({ ...step, id: index })),
+    [rawChecklistSteps]
+  );
   // Interactive checklist state
   const [completedSteps, setCompletedSteps] = useState<Record<number, boolean>>({});
   

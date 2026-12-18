@@ -1,0 +1,126 @@
+import type { SeedEntryInput } from '../../../functions/src/cms/schema';
+
+/** Default blog posts (migrated from the original localStorage seed). */
+export const BLOG_POST_DEFAULTS: SeedEntryInput[] = [
+  {
+    id: 'post-tax-compliance-crisis',
+    status: 'published',
+    values: {
+      title:
+        'Why Do South African SMEs, Corporates, and Non-Profits Struggle with Tax Compliance and Governance?',
+      slug: 'south-african-smes-corporates-non-profits-tax-compliance-governance',
+      category: 'Strategic Audit',
+      date: 'August 2026',
+      publishedDate: '2026-08-01',
+      excerpt:
+        'South African organisations across all sectors face a compliance crisis driven by system complexity, prohibitive professional costs, and a fundamental education gap. Discover our comprehensive analysis.',
+      content: [
+        '## The Compliance Crisis in South Africa',
+        '',
+        'South African organisations across all sectors \u2014 SMEs, large corporates, NGOs, and NPOs \u2014 face a compliance crisis driven by system complexity, prohibitive professional costs, and a fundamental education gap. Mastering accounting, tax, and governance is not merely about avoiding penalties; it is the gateway to funding access, investor confidence, and long-term financial sovereignty.',
+        '',
+        '### 1. Small & Medium Enterprises (SMEs)',
+        'Over 70% of SMMEs cease operations within the first 5 to 7 years, with tax compliance challenges identified as a significant contributing factor. The average annual tax compliance cost is approximately **R7,030**, with VAT returns proving the most time-consuming and costly.',
+        '* **Poor Record-Keeping**: No formal bookkeeping; founders operate from personal accounts.',
+        '* **Cash Flow Blindness**: Reactive financial management with no budgeting or forecasting discipline.',
+        '* **The Psychological Barrier**: Accounting is seen as a tax-season punishment rather than a management tool.',
+        '',
+        '### 2. Large Corporates & King V Governance',
+        'Operating in the shadow of state capture and post-state capture recovery (nearly ZAR 11 billion recovered by mid-2025), large corporates navigate complex reporting frameworks.',
+        '* **King V Standards**: Supporting double materiality sustainability disclosure and four pillars: ethical culture, performance & value creation, conformance & prudent control, and legitimacy.',
+        '* **Governance Reality**: Only 50% of top JSE-listed companies achieved full disclosure on effective control governance outcomes, and only 13.6% achieved perfect scores.',
+        '',
+        '### 3. NGOs & Fund Accounting',
+        '2026 presents a severe funding crisis due to shifted global aid priorities and disrupted funding flows.',
+        '* **Fund Accounting**: Every Rand must be traceable to a specific donor intent, timeframe, and purpose.',
+        '* **Restricted Funds Management**: Managing overlapping multi-grant restrictions without commingling or compliance failure.',
+        '',
+        '### 4. Non-Profit Organisations (NPOs) & The NPO Bill',
+        'NPOs operate under the Nonprofit Organisations Act 71 of 1997, with proposed amendments under the NPO Bill 2024. Many are volunteer-run with minimal paid staff.',
+        '* **Governance Reality**: Governance is not a matter of unwillingness, but not knowing where to start.',
+        '',
+        '### Frequently Asked Questions',
+        '',
+        '* **What is the main reason South African SMEs fail to comply with tax laws?** A lack of education on tax laws, reforms, and administration (scoring 4.50 out of 5 among tax practitioners).',
+        '* **How much does tax compliance cost small businesses?** Approximately R7,030 annually, with professional tax practitioner fees ranging from R12,000 to over R100,000 annually.',
+        '* **How can AI help?** An AI-powered advisory layer trained on SARS tax rules, King V governance, NPO Act, and fund accounting can provide 24/7 accessible guidance.',
+        '',
+        '*About the Author: Marcia Kgaphola is a Chartered Business Accountant (CBAP/CBA(SA)) and Registered Tax Practitioner, Founder and Principal Consultant at Integrated Wellth Solutions (IWS).*',
+      ].join('\n'),
+      image:
+        'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&q=80&w=1200',
+      imageAlt: 'Financial documents and analysis on a desk',
+      author: 'Marcia Kgaphola',
+      authorRole: 'Chartered Business Accountant (CBAP/CBA(SA))',
+      featured: true,
+      tags: ['compliance', 'governance', 'SME', 'NPO', 'King V'],
+      seoTitle: 'Why South African Organisations Struggle with Tax Compliance and Governance',
+      seoDescription:
+        'A sector-by-sector analysis of the compliance crisis facing South African SMEs, corporates, NGOs and NPOs.',
+    },
+  },
+  {
+    id: 'post-2026-tax-compliance-blueprint',
+    status: 'published',
+    values: {
+      title: "South Africa's 2026 Tax Compliance Blueprint",
+      slug: 'south-africa-2026-tax-compliance-blueprint',
+      category: 'Compliance Blueprint',
+      date: 'February 10, 2026',
+      publishedDate: '2026-02-10',
+      excerpt:
+        'As SARS transitions to an AI-driven monitoring framework, SMMEs must rethink their reporting protocols to avoid immediate anomalies.',
+      content: [
+        '## The Shift to AI-Driven Audits',
+        '',
+        'SARS is no longer just looking at your numbers; they are looking at the **relationships** between your data streams. Bank feeds, e-filing patterns, and cross-border movements are now being triangulated in real-time.',
+        '',
+        '### Why 2026 is the Threshold',
+        "By 2026, the 'Continuous Audit' protocol will be the standard. This means that compliance isn't an annual event \u2014 it's an operational pulse.",
+        '',
+        '* **Clean Status Shield**: Your primary defense.',
+        '* **Tech Harmonization**: Ensuring your tools talk to each other.',
+        '* **Audit Trails**: Built while you work.',
+      ].join('\n'),
+      image:
+        'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&q=80&w=1200',
+      imageAlt: 'Calculator and financial statements',
+      author: 'Marcia Kgaphola',
+      authorRole: 'Chartered Business Accountant (CBAP/CBA(SA))',
+      tags: ['SARS', 'compliance', 'AI', 'SMME'],
+      seoTitle: "South Africa's 2026 Tax Compliance Blueprint",
+      seoDescription:
+        'How SARS AI-driven monitoring changes compliance for South African SMMEs in 2026.',
+    },
+  },
+  {
+    id: 'post-neural-resilience',
+    status: 'published',
+    values: {
+      title: "Neural Resilience: The Founder's ROI",
+      slug: 'neural-resilience-the-founders-roi',
+      category: 'Resilience Strategy',
+      date: 'January 28, 2026',
+      publishedDate: '2026-01-28',
+      excerpt:
+        'How cognitive load reduction directly impacts your bottom line. We analyze the intersection of psychology and profit.',
+      content: [
+        '## The Hidden Cost of Decision Fatigue',
+        '',
+        'Every administrative stress point is a withdrawal from your strategic bank account. When a founder is bogged down in compliance anxiety, their ability to lead with clarity drops by nearly 40%.',
+        '',
+        '### The IQ + EQ Balance',
+        'We promote a framework where technical accounting (IQ) is handled by systems, freeing your emotional intelligence (EQ) for leadership.',
+      ].join('\n'),
+      image:
+        'https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&q=80&w=1200',
+      imageAlt: 'Founder working at a laptop',
+      author: 'Marcia Kgaphola',
+      authorRole: 'Chartered Business Accountant (CBAP/CBA(SA))',
+      tags: ['founder', 'resilience', 'psychology'],
+      seoTitle: "Neural Resilience: The Founder's ROI",
+      seoDescription:
+        'How reducing cognitive load and compliance anxiety improves founder performance and profit.',
+    },
+  },
+];

@@ -1,8 +1,11 @@
 import React from 'react';
 import Button from './Button';
 import { ArrowRight, ShieldCheck, Zap } from 'lucide-react';
+import { useSiteSettings } from '../src/cms/ContentProvider';
 
 const Hero: React.FC = () => {
+  const { hero } = useSiteSettings();
+
   const triggerAssessment = () => {
     window.location.hash = '#assessment';
   };
@@ -20,8 +23,8 @@ const Hero: React.FC = () => {
     <div className="relative min-h-screen flex flex-col justify-center items-start overflow-hidden px-6 md:px-12 lg:px-24 bg-brand-900 font-sans">
       <div className="absolute inset-0 z-0">
         <img
-          src="https://res.cloudinary.com/dka0498ns/image/upload/v1765321879/Integrated_Wellth_Business_Lunch_raaj59.jpg"
-          alt="IWS Strategic Session"
+          src={hero.imageUrl}
+          alt={hero.imageAlt}
           className="w-full h-full object-cover opacity-40 mix-blend-normal object-center"
           loading="eager"
         />
@@ -32,21 +35,21 @@ const Hero: React.FC = () => {
       <div className="max-w-7xl relative z-10 space-y-8 animate-fadeIn pt-20">
         <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-brand-gold/30 bg-brand-gold/5 backdrop-blur-md">
           <Zap size={14} className="text-brand-gold" aria-hidden="true" />
-          <span className="text-[10px] font-black uppercase tracking-[0.3em] text-brand-gold">The SARS Safety Net Is Active</span>
+          <span className="text-[10px] font-black uppercase tracking-[0.3em] text-brand-gold">{hero.badge}</span>
         </div>
 
         <div className="space-y-2">
           <h1 className="text-4xl xs:text-5xl md:text-7xl lg:text-[7rem] font-sora font-black tracking-tighter text-white leading-[0.95] max-w-5xl uppercase">
-            Where you <br className="hidden md:block"/>
-            are going <br className="hidden md:block"/>
-            <span className="text-brand-gold italic pr-2">matters more</span> <br className="hidden md:block"/>
-            than...
+            {hero.titleLead} <br className="hidden md:block"/>
+            <span className="text-brand-gold italic pr-2">{hero.titleHighlight}</span> <br className="hidden md:block"/>
+            {hero.titleTail}
           </h1>
         </div>
 
         <p className="text-lg md:text-xl text-white/80 max-w-2xl font-medium leading-relaxed">
-          Stop working for your business and start making your business work for you. <br className="hidden md:block"/>
-          We provide a <span className="text-white font-black underline decoration-brand-gold decoration-4 underline-offset-4">Safety Buffer</span> between the stress of the numbers and the life you want to live.
+          {hero.paragraphLead}{' '}
+          <span className="text-white font-black underline decoration-brand-gold decoration-4 underline-offset-4">{hero.paragraphHighlight}</span>{' '}
+          {hero.paragraphTail}
         </p>
 
         <div className="flex flex-col sm:flex-row items-center gap-6 pt-6">
@@ -56,14 +59,14 @@ const Hero: React.FC = () => {
             onClick={triggerAssessment}
             className="w-full sm:w-auto rounded-full px-10 py-6 text-lg shadow-2xl bg-brand-gold text-brand-900 font-black uppercase tracking-[0.15em]"
           >
-            Start My Compliance Assessment
+            {hero.primaryCtaLabel}
           </Button>
 
           <button
             onClick={scrollToServices}
             className="w-full sm:w-auto group flex items-center justify-center gap-4 px-8 py-6 rounded-full border border-white/20 text-white font-black uppercase tracking-widest text-xs hover:bg-white/10 transition-all backdrop-blur-sm"
           >
-            How We Help You <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+            {hero.secondaryCtaLabel} <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
           </button>
         </div>
       </div>
@@ -75,13 +78,13 @@ const Hero: React.FC = () => {
               <ShieldCheck size={24} />
             </div>
             <div className="flex flex-col">
-              <span className="text-[9px] font-black text-white/50 uppercase tracking-[0.2em] leading-none">Security Status</span>
-              <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-widest mt-1">SARS Audit Shield Active</span>
+              <span className="text-[9px] font-black text-white/50 uppercase tracking-[0.2em] leading-none">{hero.cardCaption}</span>
+              <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-widest mt-1">{hero.cardStatus}</span>
             </div>
           </div>
           <p className="text-lg font-bold text-white leading-snug">
-            We fix the messy books <br/>
-            <span className="text-brand-gold font-black italic text-sm">So You Don't Have To.</span>
+            {hero.cardTitle} <br/>
+            <span className="text-brand-gold font-black italic text-sm">{hero.cardHighlight}</span>
           </p>
         </div>
       </div>

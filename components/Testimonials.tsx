@@ -1,11 +1,28 @@
-import React from 'react';
-import { TESTIMONIALS } from '../constants';
+import React, { useMemo } from 'react';
 import { Quote, ChevronLeft, ChevronRight, Star } from 'lucide-react';
 import RevealOnScroll from './RevealOnScroll';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Pagination, Navigation, Autoplay } from 'swiper/modules';
+import { useCmsValues } from '../src/cms/ContentProvider';
+
+interface TestimonialValues {
+  [key: string]: unknown;
+  name: string;
+  role: string;
+  quote: string;
+  type: string;
+  order?: number;
+}
 
 const Testimonials: React.FC = () => {
+  const rawTestimonials = useCmsValues<TestimonialValues>('testimonials');
+  const TESTIMONIALS = useMemo(
+    () =>
+      [...rawTestimonials].sort(
+        (a, b) => (a.order ?? Number.MAX_SAFE_INTEGER) - (b.order ?? Number.MAX_SAFE_INTEGER)
+      ),
+    [rawTestimonials]
+  );
   const isLoopable = TESTIMONIALS.length > 2;
 
   return (
@@ -46,30 +63,30 @@ const Testimonials: React.FC = () => {
               }}
               breakpoints={{
                 768: {
-                  slidesPerView: Math.min(TESTIMONIALS.length, 2),
+                  slidesPerView: Math.min(Math.max(TESTIMONIALS.length, 1), 2),
                   spaceBetween: 40,
                 }
               }}
               className="!pb-20"
             >
-              {TESTIMONIALS.map((t: any, i: number) => (
+              {TESTIMONIALS.map((t, i) => (
                 <SwiperSlide key={i} className="h-auto pb-4">
                   <div className="bg-brand-900 p-10 rounded-[2.5rem] border border-white/10 flex flex-col h-full shadow-2xl relative overflow-hidden group hover:scale-[1.02] transition-transform duration-500">
                     <div className="absolute top-8 right-8 opacity-10">
                       <Quote size={80} className="text-white" />
                     </div>
-                    
+
                     <div className="flex gap-1 mb-6">
                       {[1, 2, 3, 4, 5].map((s: number) => <Star key={s} size={16} className="fill-brand-gold text-brand-gold" />)}
                     </div>
-                    
+
                     <p className="text-white text-lg leading-relaxed font-medium mb-10 flex-grow relative z-10">
                       "{t.quote}"
                     </p>
-                    
+
                     <div className="flex items-center mt-auto pt-8 border-t border-white/10">
                       <div className="w-14 h-14 rounded-2xl bg-brand-gold text-brand-900 flex items-center justify-center font-black text-2xl mr-5 flex-shrink-0 shadow-lg">
-                        {t.name[0]}
+                        {(t.name || '?')[0]}
                       </div>
                       <div>
                         <div className="font-black text-white uppercase tracking-wide text-lg">{t.name}</div>
@@ -84,10 +101,10 @@ const Testimonials: React.FC = () => {
               ))}
             </Swiper>
 
-            <button className="test-prev absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-white shadow-xl border border-brand-900/10 p-4 rounded-full text-brand-900 hover:bg-brand-gold transition-all hidden md:flex -ml-6 hover:scale-110">
+            <button className="test-prev absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-white shadow-xl border border-brand-900/10 p-4 rounded-full text-brand-900 hover:bg-brand-gold transition-all hidden md:flex -ml-6 hover:scale-110" aria-label="Previous testimonial">
               <ChevronLeft size={24} />
             </button>
-            <button className="test-next absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-white shadow-xl border border-brand-900/10 p-4 rounded-full text-brand-900 hover:bg-brand-gold transition-all hidden md:flex -mr-6 hover:scale-110">
+            <button className="test-next absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-white shadow-xl border border-brand-900/10 p-4 rounded-full text-brand-900 hover:bg-brand-gold transition-all hidden md:flex -mr-6 hover:scale-110" aria-label="Next testimonial">
               <ChevronRight size={24} />
             </button>
 

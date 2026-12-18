@@ -21,6 +21,19 @@ service firebase.storage {
       allow write: if false;
     }
 
+    // CMS media library: anyone can read published assets, only admins upload.
+    // Files are capped at 5 MB and must be images/docs.
+    match /cms-media/{allPaths=**} {
+      allow read: if true;
+      allow write: if request.auth != null
+        && (request.auth.token.admin == true
+          || request.auth.token.email == "enquiries@integratedwellth.co.za"
+          || request.auth.token.email == "marcia@integratedwellth.co.za")
+        && request.resource.size < 5 * 1024 * 1024
+        && (request.resource.contentType.matches('image/.*')
+          || request.resource.contentType == 'application/pdf');
+    }
+
     // Catch-all — deny everything else
     match /{allPaths=**} {
       allow read, write: if false;

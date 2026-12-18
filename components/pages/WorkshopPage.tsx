@@ -3,6 +3,25 @@ import { ArrowRight, ShieldCheck, Zap, Menu, X, Calendar, Clock, MapPin, CheckCi
 import RevealOnScroll from '../RevealOnScroll';
 import Button from '../Button';
 import WorkshopRegistrationForm from '../WorkshopRegistrationForm';
+import { useCmsValues } from '../../src/cms/ContentProvider';
+
+interface EventValues {
+  [key: string]: unknown;
+  title: string;
+  slug: string;
+  date: string;
+  time?: string;
+  location?: string;
+  format?: string;
+  description: string;
+  image?: string;
+  ctaLabel?: string;
+  ctaUrl?: string;
+  status: string;
+  featured?: boolean;
+  price?: string;
+  order?: number;
+}
 
 const LogoIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
   <svg viewBox="0 0 256 256" fill="currentColor" {...props}>
@@ -53,23 +72,23 @@ const WorkshopPage: React.FC = () => {
   const [currentStep, setCurrentStep] = useState(0);
   const [score, setScore] = useState(0);
   const [showResults, setShowResults] = useState(false);
-
-  const getFirstMondayDate = () => {
-    const now = new Date();
-    const startEvent = new Date(2026, 6, 6, 18, 0, 0, 0); // July 6, 2026
-    if (now.getTime() <= startEvent.getTime()) return "Monday, 6 July 2026";
-    const getFirstMonday = (y: number, m: number) => {
-      const d = new Date(y, m, 1);
-      while (d.getDay() !== 1) d.setDate(d.getDate() + 1);
-      d.setHours(18, 0, 0, 0);
-      return d;
-    };
-    let target = getFirstMonday(now.getFullYear(), now.getMonth());
-    if (now.getTime() > target.getTime()) target = getFirstMonday(now.getFullYear(), now.getMonth() + 1);
-    return new Intl.DateTimeFormat('en-ZA', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(target);
-  };
-
-  const nextEventDate = getFirstMondayDate();
+  const rawEvents = useCmsValues<EventValues>('events');
+  const featuredEvent = (() => {
+    const sorted = [...rawEvents].sort(
+      (a, b) => (a.order ?? Number.MAX_SAFE_INTEGER) - (b.order ?? Number.MAX_SAFE_INTEGER)
+    );
+    return (
+      sorted.find((event) => event.status === 'upcoming' && event.featured) ||
+      sorted.find((event) => event.status === 'upcoming') ||
+      sorted[0]
+    );
+  })();
+  const workshopTitle = (featuredEvent?.title || 'Sovereign Governance Workshop').toUpperCase();
+  const workshopDate = featuredEvent?.date || 'First Monday monthly';
+  const workshopTime = featuredEvent?.time || '18h00 - 20h00';
+  const workshopVenue = featuredEvent?.location || featuredEvent?.format || 'Online Session';
+  const workshopPrice = featuredEvent?.price?.trim() || '';
+  const workshopImage = featuredEvent?.image || FOUNDER_URL;
 
   const handleAnswer = (points: number) => {
     const nextScore = score + points;
@@ -199,7 +218,7 @@ const WorkshopPage: React.FC = () => {
             <div className="sm:col-span-2 lg:col-span-2">
               <RevealOnScroll width="100%">
                 <div className="rounded-[2rem] overflow-hidden shadow-2xl min-h-[440px] flex flex-col justify-between relative border border-brand-900/5 bg-brand-900 text-white">
-                  <div className="absolute inset-0 bg-cover bg-no-repeat z-0" style={{ backgroundImage: `url('${FOUNDER_URL}')`, backgroundPosition: '50% 15%' }} />
+                  <div className="absolute inset-0 bg-cover bg-no-repeat z-0" style={{ backgroundImage: `url('${workshopImage}')`, backgroundPosition: '50% 15%' }} />
                   <div className="absolute inset-0 bg-brand-900/85 z-10" />
                   
                   {/* High Visibility Red corner sash for massive discount */}
@@ -210,20 +229,26 @@ const WorkshopPage: React.FC = () => {
                   <div className="relative z-20 flex flex-col justify-between h-full min-h-[400px] w-full p-8">
                     <div>
                       <span className="bg-brand-gold text-brand-900 font-black px-4 py-1.5 rounded-full text-[10px] uppercase tracking-widest">Special Session Pass</span>
-                      <h4 className="text-2xl md:text-3xl lg:text-4xl font-black uppercase mt-4 leading-none tracking-tight">GOVERNANCE, RECORDKEEPING AND COMPLIANCE WORKSHOP</h4>
+                      <h4 className="text-2xl md:text-3xl lg:text-4xl font-black uppercase mt-4 leading-none tracking-tight">{workshopTitle}</h4>
                     </div>
                     <div className="space-y-4 border-t border-white/10 pt-6">
                       <div className="flex justify-between items-center bg-[#f4f1ea]/10 p-4 rounded-xl border border-white/5">
                         <span className="text-xs font-black uppercase tracking-wider opacity-80">Sovereign Investment</span>
                         <div className="text-right">
-                          <span className="text-xs font-black text-red-500 line-through mr-2">R750.00</span>
-                          <span className="text-2xl md:text-3xl font-black text-brand-gold">R250 ONLY</span>
+                          {workshopPrice ? (
+                            <span className="text-2xl md:text-3xl font-black text-brand-gold">{workshopPrice}</span>
+                          ) : (
+                            <>
+                              <span className="text-xs font-black text-red-500 line-through mr-2">R750.00</span>
+                              <span className="text-2xl md:text-3xl font-black text-brand-gold">R250 ONLY</span>
+                            </>
+                          )}
                         </div>
                       </div>
                       <div className="grid grid-cols-2 gap-4 text-xs md:text-sm font-bold uppercase tracking-wider text-white/90">
-                        <div><strong className="text-brand-gold">Date:</strong> {nextEventDate}</div>
-                        <div><strong className="text-brand-gold">Time:</strong> 18h00 - 20h00</div>
-                        <div><strong className="text-brand-gold">Platform:</strong> Online Session</div>
+                        <div><strong className="text-brand-gold">Date:</strong> {workshopDate}</div>
+                        <div><strong className="text-brand-gold">Time:</strong> {workshopTime}</div>
+                        <div><strong className="text-brand-gold">Venue:</strong> {workshopVenue}</div>
                         <div><strong className="text-brand-gold">Seats:</strong> Limited 50 Slots</div>
                       </div>
                     </div>
@@ -341,8 +366,8 @@ const WorkshopPage: React.FC = () => {
           </div>
           <RevealOnScroll width="100%">
             <WorkshopRegistrationForm 
-              eventName="GOVERNANCE, RECORDKEEPING AND COMPLIANCE WORKSHOP"
-              eventDate={`${nextEventDate}, 18h00 - 20h00`}
+              eventName={workshopTitle}
+              eventDate={`${workshopDate}, ${workshopTime}`}
               eventLink="https://calendly.com/marcia-kgaphola/new-meeting"
             />
           </RevealOnScroll>

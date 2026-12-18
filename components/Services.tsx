@@ -1,18 +1,23 @@
-
 import React from 'react';
-import { PILLARS } from '../constants';
-import { Calculator, Brain, UserCheck, Briefcase, ShieldCheck, ArrowUpRight } from 'lucide-react';
+import { ShieldCheck, ArrowUpRight } from 'lucide-react';
 import RevealOnScroll from './RevealOnScroll';
+import { useCmsValues } from '../src/cms/ContentProvider';
+import { CmsIcon } from '../src/cms/icons';
 
-const iconMap: Record<string, React.ReactNode> = {
-  Calculator: <Calculator size={28} />,
-  Brain: <Brain size={28} />,
-  UserCheck: <UserCheck size={28} />,
-  Briefcase: <Briefcase size={28} />,
-  ShieldCheck: <ShieldCheck size={28} />
-};
+interface PillarValues {
+  [key: string]: unknown;
+  title: string;
+  description: string;
+  iconName: string;
+  order?: number;
+}
 
 const Services: React.FC = () => {
+  const pillars = useCmsValues<PillarValues>('pillars');
+  const sorted = [...pillars].sort(
+    (a, b) => (a.order ?? Number.MAX_SAFE_INTEGER) - (b.order ?? Number.MAX_SAFE_INTEGER)
+  );
+
   return (
     <section className="py-32 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-6">
@@ -24,7 +29,7 @@ const Services: React.FC = () => {
                  <span className="text-[10px] font-black uppercase tracking-[0.4em]">The Strategic Ecosystem</span>
               </div>
               <h2 className="text-6xl md:text-8xl font-sora font-extrabold text-brand-900 tracking-tighter leading-tight md:leading-[1.1]">
-                PILLARS OF <br/> 
+                PILLARS OF <br/>
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-900 to-brand-gold italic">PRECISION.</span>
               </h2>
             </div>
@@ -37,15 +42,15 @@ const Services: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {PILLARS.map((pillar, index) => (
+          {sorted.map((pillar, index) => (
             <RevealOnScroll key={index} delay={index * 0.1} width="100%">
               <div className="bg-gray-50 rounded-[2.5rem] p-12 border border-brand-900/5 hover:border-brand-gold hover:bg-white hover:shadow-2xl transition-all duration-500 h-full flex flex-col group">
                 <div className="w-16 h-16 bg-white text-brand-900 rounded-2xl flex items-center justify-center mb-10 shadow-sm group-hover:bg-brand-900 group-hover:text-white transition-all transform group-hover:rotate-6 border border-brand-900/5">
-                  {iconMap[pillar.iconName]}
+                  <CmsIcon name={pillar.iconName} size={28} />
                 </div>
                 <h3 className="text-2xl font-black text-brand-900 mb-4 uppercase tracking-tighter leading-none">{pillar.title}</h3>
                 <p className="text-brand-900/60 leading-relaxed mb-10 flex-grow text-sm">{pillar.description}</p>
-                <button 
+                <button
                    onClick={() => window.location.hash = '#services'}
                    className="flex items-center justify-between w-full text-[10px] font-black uppercase tracking-widest text-brand-900/40 group-hover:text-brand-gold transition-colors pt-6 border-t border-brand-900/5"
                 >

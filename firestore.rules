@@ -45,6 +45,15 @@ service cloud.firestore {
     match /rate_limits/{docId} {
       allow read, write: if false;
     }
+    // Headless CMS: published delivery snapshots only. Drafts, entries and
+    // revisions live in cms_entries and are admin-only via Cloud Functions.
+    match /cms_public/{collection} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /cms_entries/{document=**} {
+      allow read, write: if false;
+    }
     match /{document=**} {
       allow read, write: if false;
     }

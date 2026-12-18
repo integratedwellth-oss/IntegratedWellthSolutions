@@ -16,6 +16,14 @@
         "function": "websiteChat"
       },
       {
+        "source": "/api/content",
+        "function": "contentApi"
+      },
+      {
+        "source": "/api/content/**",
+        "function": "contentApi"
+      },
+      {
         "source": "**",
         "destination": "/index.html"
       }

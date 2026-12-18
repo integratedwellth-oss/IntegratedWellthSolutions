@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { X, ArrowRight, Download, CheckCircle2, ShieldCheck, Sparkles, Lock, FileCheck } from 'lucide-react';
 import { downloadFounderChecklistPDF } from '../services/exportService';
 import { submitLeadMagnet } from '../services/leadMagnetService';
-import { CONTACT_INFO } from '../constants';
+import { useContactInfo, useSiteSettings } from '../src/cms/ContentProvider';
 import { trackEvent } from '../src/analytics';
 
 interface EventPopupProps {
@@ -17,8 +17,11 @@ const EventPopup: React.FC<EventPopupProps> = ({ isOpen, onClose }) => {
   const [businessName, setBusinessName] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const settings = useSiteSettings();
+  const contact = useContactInfo();
+  const popup = settings.announcementPopup;
 
-  const CHECKLIST_IMAGE_URL = "https://res.cloudinary.com/dux7wudkk/image/upload/v1787250364/IntegratedWellthSolutions_Founder_Financial_Self_Care_Checklist_oechfv.png";
+  const CHECKLIST_IMAGE_URL = popup.image;
 
   useEffect(() => {
     if (isOpen) trackEvent('popup_shown', { popup: 'founder_checklist' });
@@ -83,17 +86,17 @@ const EventPopup: React.FC<EventPopupProps> = ({ isOpen, onClose }) => {
           <div className="relative z-10">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-gold/15 border border-brand-gold/40 text-brand-gold text-[10px] font-black uppercase tracking-widest mb-4">
               <ShieldCheck size={13} className="text-brand-gold" />
-              CIBA & SARS Practice Framework
+              {popup.badge}
             </div>
 
             <h3 className="text-xl md:text-2xl font-sora font-extrabold text-white tracking-tight leading-snug mb-3">
-              The Founder’s <br/>
-              <span className="text-brand-gold">Financial Self-Care</span> <br/>
-              Checklist
+              {popup.title} <br/>
+              <span className="text-brand-gold">{popup.titleHighlight}</span>
+              {popup.subtitle ? <> <br/>{popup.subtitle}</> : null}
             </h3>
 
             <p className="text-brand-100/80 text-xs font-medium leading-relaxed mb-6">
-              5 strategic steps to bridge founder mental well-being with audit-ready books & IFRS for SMEs compliance.
+              {popup.description}
             </p>
 
             {/* Checklist Cover Preview Card */}
@@ -205,7 +208,7 @@ const EventPopup: React.FC<EventPopupProps> = ({ isOpen, onClose }) => {
                   className="w-full mt-2 bg-brand-900 hover:bg-brand-gold hover:text-brand-900 text-white font-black uppercase tracking-widest text-xs py-4 px-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center gap-2 group cursor-pointer disabled:opacity-75"
                 >
                   <Download size={16} className="group-hover:-translate-y-0.5 transition-transform" />
-                  {isSubmitting ? 'Generating Secure PDF...' : 'Download The 5-Step Checklist (PDF)'}
+                  {isSubmitting ? 'Generating Secure PDF...' : popup.primaryCtaLabel}
                 </button>
               </form>
 
@@ -219,7 +222,7 @@ const EventPopup: React.FC<EventPopupProps> = ({ isOpen, onClose }) => {
                   onClick={handleGoToChecklistPage}
                   className="text-brand-900 font-bold hover:text-brand-gold underline uppercase tracking-wider"
                 >
-                  Explore Interactive Guide →
+                  {popup.secondaryCtaLabel} →
                 </button>
               </div>
             </div>
@@ -263,7 +266,7 @@ const EventPopup: React.FC<EventPopupProps> = ({ isOpen, onClose }) => {
                   Open Interactive Guide <ArrowRight size={14} />
                 </button>
                 <button
-                  onClick={() => window.open(CONTACT_INFO.calendlyUrl, '_blank')}
+                  onClick={() => window.open(contact.calendlyUrl, '_blank')}
                   className="flex-1 bg-brand-gold text-brand-900 font-black uppercase tracking-widest text-xs py-3.5 px-4 rounded-xl hover:bg-white hover:border hover:border-brand-gold transition-all flex items-center justify-center gap-2"
                 >
                   Book Marcia Directly

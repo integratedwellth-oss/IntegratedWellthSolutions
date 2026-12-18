@@ -48,6 +48,19 @@ Integrated Wellth Solutions (IWS), founded by **Marcia Kgaphola**, provides a ho
    npm run dev
    ```
 
+## Content Management System (Headless CMS)
+
+All public site content (site settings, navigation, footer, hero, services catalog, pathways,
+team, blog posts, compliance calendar, events, FAQs, checklists, media) is editable from an
+embedded admin studio at **`/admin`** (or `#/admin`), backed by Firestore + Cloud Functions +
+Cloud Storage and gated by Firebase Auth admin access. The public site reads published
+snapshots from `cms_public/*` with a localStorage cache and falls back to the bundled
+defaults so it never regresses without Firebase. A **local demo mode** lets you run the full
+publishing workflow without credentials.
+
+See [docs/CMS.md](docs/CMS.md) for the data model, collections, admin workflow, delivery
+pipeline and deployment steps.
+
 ## 🧪 Quality checks
 
 Run before opening a pull request:

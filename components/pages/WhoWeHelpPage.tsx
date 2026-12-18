@@ -2,15 +2,20 @@ import React from 'react';
 import WhoWeHelp from '../WhoWeHelp';
 import Audience from '../Audience';
 import RevealOnScroll from '../RevealOnScroll';
+import { usePageMeta } from '../../src/cms/ContentProvider';
 
 const WhoWeHelpPage: React.FC = () => {
+  const meta = usePageMeta('who-we-help');
   return (
     <div className="animate-fadeIn">
       <div className="bg-brand-900 text-white py-24 px-4">
         <div className="max-w-7xl mx-auto text-center">
-          <h1 className="text-5xl md:text-7xl font-serif font-bold mb-6">Who We Support</h1>
+          {meta.heroEyebrow && (
+            <p className="text-[10px] font-black uppercase tracking-[0.4em] text-brand-gold mb-4">{meta.heroEyebrow}</p>
+          )}
+          <h1 className="text-5xl md:text-7xl font-serif font-bold mb-6">{meta.heroTitle || 'Who We Support'}</h1>
           <p className="text-xl md:text-2xl text-brand-100 max-w-3xl mx-auto leading-relaxed font-light">
-            Tailored strategic support for every stage of your business and personal journey.
+            {meta.heroSubtitle || 'Tailored strategic support for every stage of your business and personal journey.'}
           </p>
         </div>
       </div>

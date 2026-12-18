@@ -2,9 +2,10 @@ import React from 'react';
 import Contact from '../Contact';
 import RevealOnScroll from '../RevealOnScroll';
 import { Mail, Phone, MapPin, Clock } from 'lucide-react';
-import { CONTACT_INFO } from '../../constants';
+import { useContactInfo } from '../../src/cms/ContentProvider';
 
 const ContactPage: React.FC = () => {
+  const CONTACT_INFO = useContactInfo();
   return (
     <div className="animate-fadeIn">
       <div className="bg-brand-50 py-24 px-4 border-b border-brand-100">

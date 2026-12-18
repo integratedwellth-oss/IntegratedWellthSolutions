@@ -391,3 +391,4 @@ export * from "./monitoring";
 export * from "./admin";
 export * from "./retention";
 export * from "./triggers";
+export * from "./cms";
