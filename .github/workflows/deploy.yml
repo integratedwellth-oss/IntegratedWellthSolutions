@@ -58,10 +58,20 @@ jobs:
           DEEPSEEK_API_KEY=${{ secrets.DEEPSEEK_API_KEY }}
           EOF
 
-      - name: Deploy to Firebase (hosting, functions, rules)
+      - name: Deploy hosting and security rules
         uses: w9jds/firebase-action@a1dca4c0e5fc6122087431e4c7ab2733628b7795 # v15.15.0
         with:
-          args: deploy --only hosting,functions,firestore:rules,storage --force
+          args: deploy --only hosting,firestore:rules,storage --force
+        env:
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+          PROJECT_ID: integratedwellthsolutions
+
+      # Kept as a separate step so a Cloud Functions deploy failure (e.g. GCP
+      # billing/IAM on the deploy service account) never blocks hosting or rules.
+      - name: Deploy Cloud Functions
+        uses: w9jds/firebase-action@a1dca4c0e5fc6122087431e4c7ab2733628b7795 # v15.15.0
+        with:
+          args: deploy --only functions --force
         env:
           GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
           PROJECT_ID: integratedwellthsolutions
