@@ -59,7 +59,7 @@ jobs:
           EOF
 
       - name: Deploy hosting and security rules
-        uses: w9jds/firebase-action@a1dca4c0e5fc6122087431e4c7ab2733628b7795 # v15.15.0
+        uses: w9jds/firebase-action@a0c53f38475b6886c69f4903e4a522893138f332 # v16.0.0
         with:
           args: deploy --only hosting,firestore:rules,storage --force
         env:
@@ -69,7 +69,7 @@ jobs:
       # Kept as a separate step so a Cloud Functions deploy failure (e.g. GCP
       # billing/IAM on the deploy service account) never blocks hosting or rules.
       - name: Deploy Cloud Functions
-        uses: w9jds/firebase-action@a1dca4c0e5fc6122087431e4c7ab2733628b7795 # v15.15.0
+        uses: w9jds/firebase-action@a0c53f38475b6886c69f4903e4a522893138f332 # v16.0.0
         with:
           args: deploy --only functions --force
         env:
