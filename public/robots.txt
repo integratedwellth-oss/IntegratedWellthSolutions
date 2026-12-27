@@ -3,4 +3,4 @@ Allow: /
 Disallow: /#intel
 Disallow: /#tracker
 
-Sitemap: https://www.integratedwellth.co.za/sitemap.xml
+Sitemap: https://integratedwellth.co.za/sitemap.xml
